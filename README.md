@@ -25,7 +25,7 @@ Só precisa de Python 3.10+ (a biblioteca padrão basta para tudo, exceto chamar
 
 ```powershell
 python scripts/gerar_chamados.py          # grava data/chamados.csv
-python -m unittest discover -v            # 70 testes
+python -m unittest discover -v            # 77 testes
 ```
 
 Para gerar respostas reais, o padrão é o **Claude pelo CLI** (`claude -p`), sem chave de API. O CLI precisa estar logado uma vez (`claude auth login`, feito por você no navegador). O runner acha o `claude.exe` pelo PATH, por `CLAUDE_BIN` ou no app Claude para desktop. O modelo padrão é `haiku`; mude com `TRIAGEM_MODEL`. O CLI não permite fixar temperatura, então rodadas repetidas podem variar um pouco.
