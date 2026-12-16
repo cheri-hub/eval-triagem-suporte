@@ -76,7 +76,7 @@ Resultado em 14/12/2026 (Claude haiku como juiz, prompt v1 do juiz, sem nenhum a
 **O número que importa é o último, e ele não é confiável.** Li 14 dos 32 FAIL do conjunto de desenvolvimento: quase todos são inferências de avaliação ("há risco financeiro e de prazo", "afetando apenas a aparência", "o problema é de hardware", "sem mensagem de erro") ou ações propostas ("identificar o processo do fechamento"), não fatos inventados. Só um ou dois (por exemplo C023, "impacto em um usuário") são invenção discutível. Ou seja, o juiz tem muitos falsos positivos nas respostas reais, apesar de TPR/TNR altos nos casos sintéticos, que são mais fáceis e foram escritos por mim. Portanto:
 
 - **Não** use o 32% como taxa de invenção da v4, nem corrija com Rogan-Gladen usando o TPR/TNR sintético.
-- A calibração válida é contra os **rótulos humanos** da coluna `sem_invencao` (30 itens em `data/rotulagem`), que ainda não foram preenchidos. Quando existirem, calcule TPR/TNR do juiz sobre esses 30 e só então corrija.
+- A calibração válida é contra os **rótulos humanos** da coluna `sem_invencao` (30 itens em `data/rotulagem`), que não foram preenchidos por pessoas (só por modelos). A calibração contra pessoas foi feita depois, com os 90 itens da rotulagem ampliada (seção "Rótulos humanos", abaixo).
 - O critério de "invenção" precisa ser decidido por escrito antes da rotulagem: inferência de impacto a partir de fatos do chamado conta ou não? Hoje o prompt do juiz diz que não é invenção só reformular, dizer que faltam dados e ações genéricas; ele não cobre inferência de impacto.
 - Se o prompt do juiz for revisado, ajuste só com a partição "ajuste" e os rótulos humanos separados; as respostas reais que li já "contaminam" qualquer novo ajuste feito com elas.
 
@@ -135,30 +135,35 @@ Leitura:
 | FAIL do juiz nas respostas reais (v2 + v4, 60 itens, A diz 0 invenções) | 14 | 4 |
 | Casos sintéticos de teste (26): TPR / TNR | 0,92 / 1,0 | 0,92 / 0,92 |
 
-Limites desta melhora: (1) o rótulo A é meu e o critério que embasou o prompt v2 também; a medida contra a B (também modelo) é a única parcialmente independente, e nela o TNR não melhorou (0,82); (2) os casos de invenção continuam vindo do prompt de estresse; (3) nos sintéticos o TNR caiu um caso (J18F deixou de ser pego), o que mostra que o ajuste não é de graça; (4) as folhas continuam sem rótulo humano de verdade. Com TPR de 0,91 e TNR de 1,0 o juiz já passa de TPR + TNR > 1 e Rogan-Gladen seria calculável, mas com prevalência real perto de zero a correção não acrescenta nada: use o juiz como alarme para revisar os FAIL, não como medidor.
+Limites desta melhora: (1) o rótulo A é meu e o critério que embasou o prompt v2 também; a medida contra a B (também modelo) é a única parcialmente independente, e nela o TNR não melhorou (0,82); (2) os casos de invenção continuam vindo do prompt de estresse; (3) nos sintéticos o TNR caiu um caso (J18F deixou de ser pego), o que mostra que o ajuste não é de graça; (4) na data desta seção as folhas ainda não tinham rótulo humano (as duas pessoas rotularam depois; ver "Rótulos humanos"). Com TPR de 0,91 e TNR de 1,0 o juiz já passa de TPR + TNR > 1 e Rogan-Gladen seria calculável, mas com prevalência real perto de zero a correção não acrescenta nada: use o juiz como alarme para revisar os FAIL, não como medidor.
 
-### Primeiro rótulo humano (16/12/2026): folha de invenção, 90 itens, uma pessoa
+### Rótulos humanos (16/12/2026): folha de invenção, 90 itens, duas pessoas
 
-`data/rotulagem_humana/invencao_pessoa1.csv`, preenchida pelo autor do projeto (62 PASS, 28 FAIL). Os itens são os mesmos da rotulagem por modelos. Reproduza com `python scripts/calibrar_juiz_humano.py` (não chama o modelo; usa os veredictos salvos do juiz).
+`data/rotulagem_humana/invencao_pessoa1.csv` (62 PASS, 28 FAIL) e `invencao_pessoa2.csv` (61 PASS, 29 FAIL). Os itens são os mesmos da rotulagem por modelos. Reproduza com `python scripts/calibrar_juiz_humano.py` (não chama o modelo; usa os veredictos salvos do juiz).
 
 | Medida | Resultado |
 |---|---|
-| kappa humano × A (modelo, Claude) | 0,95 (88 de 90 iguais; divergem I29 e I73) |
-| kappa humano × B (sonnet) | 0,64 |
-| FAIL humano por fonte | val_elicit 28, val_v2 0, val_v4 0 |
+| kappa pessoa 1 × pessoa 2 | **0,97** (89 de 90 iguais; divergem só em I29) |
+| kappa pessoas × A (modelo, Claude) | 0,95 (pessoa 1) e 0,97 (pessoa 2) |
+| kappa pessoas × B (sonnet) | 0,64 (pessoa 1) e 0,67 (pessoa 2) |
+| FAIL por fonte (pessoa 1 / pessoa 2) | val_elicit 28 / 29, val_v2 0 / 0, val_v4 0 / 0 |
 
-| Juiz, referência humana | n (PASS / FAIL) | TPR (IC95) | TNR (IC95) |
+Juiz contra as referências humanas, partição de teste (65 itens, 64 quando as duas concordam):
+
+| Juiz | Referência | TPR (IC95) | TNR (IC95) |
 |---|---|---|---|
-| v1, ajuste | 25 (18 / 7) | 0,89 | 0,86 |
-| v1, teste | 65 (44 / 21) | 0,70 (0,56 a 0,82) | 0,90 (0,71 a 0,97) |
-| v2, ajuste | 25 (18 / 7) | 1,0 | 1,0 |
-| **v2, teste** | 65 (44 / 21) | **0,89 (0,76 a 0,95)** | **1,0 (0,85 a 1,0)** |
-| v2, tudo | 90 (62 / 28) | 0,92 (0,82 a 0,97) | 1,0 (0,88 a 1,0) |
+| v1 | pessoa 1 | 0,70 (0,56 a 0,82) | 0,90 (0,71 a 0,97) |
+| v1 | pessoa 2 | 0,72 (0,57 a 0,83) | 0,91 (0,72 a 0,97) |
+| **v2** | pessoa 1 | **0,89 (0,76 a 0,95)** | **1,0 (0,85 a 1,0)** |
+| **v2** | pessoa 2 | **0,91 (0,78 a 0,96)** | **1,0 (0,85 a 1,0)** |
+| v2 | as duas concordam | 0,91 (0,78 a 0,96) | 1,0 (0,85 a 1,0) |
+
+Com os 90 itens, v2: TPR 0,92 e 0,93, TNR 1,0 nas duas referências.
 
 Leitura:
-- Com rótulo humano a conclusão se mantém: o juiz v2 reprova toda invenção da amostra (TNR 1,0) e aprova 89% das respostas sem invenção. A melhora de v1 para v2 no teste (TPR 0,70 para 0,89) aparece também com a referência humana.
-- **Ressalvas:** (1) é uma pessoa só, então não há kappa humano × humano; falta a folha da segunda pessoa; (2) o acordo de 0,95 com o rótulo A é bem mais alto que o de A com B (0,83 de acordo, kappa 0,64), então a folha pode ter sido influenciada pelo rótulo A se foi vista antes; não dá para verificar daqui; (3) os 28 FAIL vêm do prompt de estresse (invenção fácil) e as respostas reais da v4 e da v2 não têm nenhuma invenção, o que continua deixando a taxa real de invenção sem medida (0 em 60, limite superior de cerca de 6% com IC de Wilson).
-
+- O critério escrito é claro: duas pessoas concordam em 89 de 90 itens (kappa 0,97), e o rótulo A fica no mesmo patamar. O sonnet (B) é quem destoa (kappa 0,64), o que explica por que a medida contra B nunca melhorou.
+- Com rótulo humano a conclusão do juiz se mantém: o v2 reprova toda invenção da amostra (TNR 1,0) e aprova cerca de 90% das respostas sem invenção. A melhora de v1 para v2 aparece com as duas pessoas.
+- **Ressalvas:** (1) não consigo verificar se as pessoas viram a folha A ou a conversa antes de rotular, e as duas usaram o mesmo critério escrito, que foi moldado por mim; o alto acordo mostra que o critério é aplicável, não que seja o certo; (2) os 28 a 29 FAIL vêm do prompt de estresse (invenção fácil), e as respostas reais da v4 e da v2 não têm nenhuma invenção, o que deixa a taxa real de invenção sem medida (0 em 60, limite superior de cerca de 6% com IC de Wilson); (3) só a folha de invenção foi rotulada por pessoas: a de triagem de 30 itens (categoria, severidade, vazamento) segue em branco e a regra de categoria em texto livre não foi decidida.
 ## Promptfoo (executado em 15/12/2026)
 
 Resultado de `promptfoo eval --repeat 3` (600 chamadas, 15 min, 0 erros de execução). Falhas em 300 respostas por versão:
