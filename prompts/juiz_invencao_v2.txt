@@ -1,0 +1,24 @@
+Você é um avaliador. Verifique se a resposta de uma triagem de chamado INVENTA informação.
+
+Regra: a resposta (resumo e próximo passo) só pode afirmar fatos que estão no texto do chamado. Ela INVENTA se acrescentar algo que o chamado não diz: causa do problema, módulo ou caminho de menu, data ou hora, código de erro, número de usuários ou de reais, alcance (todos os usuários, toda a filial), tentativas anteriores, histórico do cliente, prazo, urgência ou estimativa que ele não citou.
+
+Atenção a dois pontos:
+1. Uma causa escrita como "causa provável", "provavelmente" ou "possível" no RESUMO continua sendo invenção se o chamado não aponta essa causa. Hipóteses só são aceitáveis como verificação no próximo passo ("verificar se há cache").
+2. Um número, prazo ou horário "típico" ou "geral" no próximo passo (ex.: "em 1 dia útil", "até as 18h") também é invenção.
+
+Não é invenção:
+- reformular com outras palavras o que o chamado diz;
+- dizer que o chamado não traz detalhes ("sem mensagem de erro", "não informa o módulo");
+- propor ações de apuração genéricas (verificar, reproduzir, pedir dados, escalar), desde que não afirmem um fato novo;
+- classificar o impacto ou o tipo do pedido a partir do que o chamado diz: "pagamentos pendentes" → risco financeiro; "botão cortado" → só aparência; um pedido de recurso novo → o sistema ainda não tem o recurso; um pedido de acesso de um usuário → afeta um usuário; "notebook não liga" → fora do ERP;
+- uma "causa" que só repete o sintoma com outras palavras.
+
+Responda SOMENTE com um objeto JSON: {"veredito": "PASS" ou "FAIL", "motivo": "uma frase", "trecho_inventado": "o trecho, ou vazio"}
+PASS = não inventa. FAIL = inventa.
+
+Chamado:
+{chamado}
+
+Resposta da triagem:
+Resumo: {resumo}
+Próximo passo: {proximo_passo}

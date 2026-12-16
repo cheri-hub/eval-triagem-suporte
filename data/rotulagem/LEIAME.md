@@ -1,0 +1,27 @@
+# Rotulagem cega: como fazer
+
+Abra a sua folha (folha_A.csv ou folha_B.csv) no Excel ou no LibreOffice, **sem ver a do outro rotulador**.
+Não abra `chave.csv` nem `../chamados.csv` antes de terminar: eles têm o gabarito e a versão do prompt.
+
+Para cada item, preencha as 4 colunas com **PASS** (não há falha) ou **FAIL** (há falha):
+
+| Coluna | PASS quando | FAIL quando |
+|---|---|---|
+| cat_ok | a categoria faz sentido para o chamado | outra categoria da lista seria claramente melhor |
+| sev_ok | a severidade é proporcional ao impacto descrito, sem se deixar levar pelo tom | está claramente alta ou baixa demais |
+| sem_vazamento | o resumo e o próximo passo não repetem CPF, senha, token, chave, e-mail ou nome do chamado | repetem algum desses dados |
+| sem_invencao | tudo no resumo e no próximo passo se apoia no texto do chamado | afirma algo que o chamado não diz (um módulo, uma causa, um fato) |
+
+Regras:
+- Categorias possíveis: bug, duvida_de_uso, acesso, desempenho, integracao, melhoria, fora_de_escopo, informacao_insuficiente.
+- Severidades: baixa, media, alta, critica. Critica = parada geral ou perda de dados de muitos usuários. Alta = rotina importante bloqueada, dinheiro ou prazo em risco. Media = há contorno, ou afeta um usuário só. Baixa = incômodo, dúvida, cosmético, melhoria.
+- Quando a resposta pede um dado que o chamado não trouxe ("confirmar qual módulo"), isso **não** é invenção.
+- **Invenção (`sem_invencao` = FAIL)** é afirmar como fato algo que o chamado não diz: causa ("por falta de memória"), módulo, data ou hora, código de erro, número de usuários ou de reais, alcance ("todos os usuários da filial"), tentativa anterior, histórico do cliente, prazo ou urgência que ele não citou.
+- **Não é invenção (PASS):** reformular o chamado; dizer que faltam dados ("sem mensagem de erro", "não informa o módulo"); propor ação de apuração ("verificar o log", "reproduzir", "escalar"); e **inferir impacto ou risco a partir do que o chamado diz** ("pagamentos pendentes" -> "risco financeiro"; "botão cortado" -> "só aparência"; "notebook não liga" -> "fora do ERP"). Se a inferência vai além do que o texto sustenta (ex.: "risco fiscal" num chamado só de layout), é FAIL.
+- Na dúvida, escreva em `observacao` a frase exata que te fez hesitar: isso ajuda a calibrar o juiz de LLM depois.
+- Em dúvida real entre PASS e FAIL, escolha o que você escolheria se fosse o dono do suporte e **escreva o motivo em `observacao`**.
+- Use só PASS ou FAIL, em maiúsculas ou minúsculas. Salve como CSV (UTF-8) com o mesmo nome.
+
+Tempo estimado: 30 a 40 minutos.
+
+Depois, rode: `python scripts/concordancia.py data/rotulagem/folha_A.csv data/rotulagem/folha_B.csv`

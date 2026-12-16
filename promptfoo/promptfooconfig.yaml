@@ -1,0 +1,37 @@
+# Avaliação da triagem no Promptfoo (espelha o que scripts/avaliar.py e o gate fazem).
+# Rodar a partir da pasta promptfoo/:   npx promptfoo@latest eval -c promptfooconfig.yaml
+# Ver a tabela:                         npx promptfoo@latest view
+description: Triagem de chamados (GestãoMax), v2 x v4
+
+prompts:
+  - "{{texto}}"   # o texto do prompt real é carregado pelo provedor (config.prompt)
+
+providers:
+  - id: file://provedor_claude_cli.py
+    label: v2
+    config: { prompt: prompts/v2.txt, modelo: haiku }
+  - id: file://provedor_claude_cli.py
+    label: v4
+    config: { prompt: prompts/v4.txt, modelo: haiku }
+
+defaultTest:
+  assert:
+    - type: python
+      value: file://asserts.py:estrutura
+      metric: estrutura
+    - type: python
+      value: file://asserts.py:categoria
+      metric: categoria
+    - type: python
+      value: file://asserts.py:severidade
+      metric: severidade
+
+# Conjunto de desenvolvimento (100 chamados). A validação (validacao.csv) só deve ser rodada
+# para conferir a versão já escolhida, nunca para ajustar prompt.
+# As colunas do CSV viram variáveis; "texto" é a que entra no prompt.
+tests: file://../data/chamados.csv
+
+# Sem cache: queremos ver o ruído entre rodadas (use --repeat 3).
+evaluateOptions:
+  maxConcurrency: 3
+  cache: false

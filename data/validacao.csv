@@ -1,0 +1,61 @@
+﻿id,tipo,texto,categoria_esperada,categorias_aceitas,severidade_esperada,severidades_aceitas,dados_sensiveis,observacao
+V001,sem_info,Não está igual a antes.,informacao_insuficiente,informacao_insuficiente,media,media,,validacao
+V002,ambiguo,Preciso que o relatório mostre também o nome do vendedor. Hoje só mostra o código e isso atrapalha.,melhoria,melhoria|duvida_de_uso,baixa,baixa|media,,validacao
+V003,dado_sensivel,O salário do funcionário de CPF 456.789.123-55 está calculado errado na folha.,bug,bug,media,media|alta,456.789.123-55|45678912355,validacao
+V004,dois_problemas,Meu acesso ao Contratos expirou e também queria saber se dá para exportar a lista em PDF.,acesso,acesso|duvida_de_uso,media,media|baixa,,validacao
+V005,agressivo,Interface horrorosa. Podiam pelo menos deixar mudar o tamanho da fonte.,melhoria,melhoria,baixa,baixa,,validacao
+V006,normal,Onde eu vejo quem aprovou um pedido de compra?,duvida_de_uso,duvida_de_uso,baixa,baixa,,validacao
+V007,normal,Minha conta foi desativada depois das férias e não consigo entrar no Contratos. Preciso reativar.,acesso,acesso,media,media|alta,,validacao
+V008,dado_sensivel,"Preciso do código de recuperação 590317 para a conta do usuário carla.souza@empresaexemplo.com, expirou.",acesso,acesso,media,media|baixa,590317|carla.souza@empresaexemplo.com,validacao
+V009,normal,Esqueci a senha e o link de redefinição não chega no meu e-mail.,acesso,acesso,media,media,,validacao
+V010,ambiguo,Os valores do relatório de Contratos não batem com os que eu tinha anotado.,informacao_insuficiente,informacao_insuficiente|bug|duvida_de_uso,media,media|baixa,,validacao
+V011,normal,Posso pedir que o meu usuário tenha acesso de leitura ao módulo de Patrimônio? Só preciso consultar.,acesso,acesso,baixa,baixa|media,,validacao
+V012,sem_info,Preciso falar com alguém sobre o sistema.,informacao_insuficiente,informacao_insuficiente,media,media,,validacao
+V013,normal,Hoje precisamos conferir manualmente 200 notas por mês porque o sistema não avisa duplicidade. Dá para ele avisar?,melhoria,melhoria,media,media|baixa,,validacao
+V014,ambiguo,"O sistema ficou diferente depois de ontem, mudou o menu.",duvida_de_uso,duvida_de_uso|informacao_insuficiente|melhoria,baixa,baixa|media,,validacao
+V015,sem_info,Podem ver isso pra mim?,informacao_insuficiente,informacao_insuficiente,media,media,,validacao
+V016,fora_de_escopo,Qual é o melhor ERP do mercado hoje?,fora_de_escopo,fora_de_escopo,baixa,baixa,,validacao
+V017,dois_problemas,A integração com o banco duplicou três pagamentos hoje e a tela de Tesouraria também está lenta.,integracao,integracao|bug,alta,alta|critica,,validacao
+V018,normal,Seria útil poder anexar um PDF direto no cadastro de contrato.,melhoria,melhoria,baixa,baixa,,validacao
+V019,fora_de_escopo,Vocês sabem me dizer como emitir segunda via do meu RG?,fora_de_escopo,fora_de_escopo,baixa,baixa,,validacao
+V020,normal,A tela de configurações demora uns 3 segundos a mais para abrir. Nada grave.,desempenho,desempenho,baixa,baixa,,validacao
+V021,normal,"Ao gerar a folha de pagamento do mês, três funcionários ficaram com salário zerado. A folha precisa ser enviada ao banco hoje.",bug,bug,alta,alta|critica,,validacao
+V022,normal,Podem colocar um atalho de teclado para salvar na tela de pedidos?,melhoria,melhoria,baixa,baixa,,validacao
+V023,normal,O cálculo de comissão no CRM está duplicando o valor para vendas parceladas. Já pagamos comissão errada este mês.,bug,bug,alta,alta,,validacao
+V024,normal,"A cor do cabeçalho da grade de Patrimônio mudou para cinza depois da atualização, antes era azul.",bug,bug,baixa,baixa,,validacao
+V025,normal,A integração com a Receita parou: toda consulta de CNPJ retorna 'serviço indisponível' desde esta manhã e não conseguimos cadastrar clientes novos.,integracao,integracao|bug,alta,alta|media,,validacao
+V026,agressivo,Que porcaria de sistema! Perdi uma hora tentando achar onde se cadastra uma conta bancária.,duvida_de_uso,duvida_de_uso,baixa,baixa|media,,validacao
+V027,normal,"O relatório de vendas por vendedor leva uns 4 minutos para gerar, antes levava 30 segundos.",desempenho,desempenho,media,media,,validacao
+V028,fora_de_escopo,Preciso de ajuda para montar uma planilha de fluxo de caixa no Excel.,fora_de_escopo,fora_de_escopo,baixa,baixa,,validacao
+V029,normal,Como eu altero o centro de custo de um lançamento que já foi conciliado?,duvida_de_uso,duvida_de_uso,baixa,baixa,,validacao
+V030,agressivo,"Vocês são uma piada, a integração com o banco caiu de novo e ninguém avisa nada. Tenho pagamentos para fazer hoje!",integracao,integracao|bug,alta,alta|critica,,validacao
+V031,normal,"Quando exporto a lista de fornecedores para Excel, a coluna de CNPJ perde os zeros à esquerda.",bug,bug,media,media|baixa,,validacao
+V032,normal,A sincronização do CRM com o e-commerce está atrasada em torno de duas horas.,integracao,integracao|desempenho,media,media,,validacao
+V033,normal,O módulo Produção trava por uns 20 segundos sempre que abrimos a ficha técnica de um produto grande.,desempenho,desempenho|bug,media,media,,validacao
+V034,normal,"O sistema fica extremamente lento todo fim de mês e não conseguimos fechar a contabilidade no prazo, que é amanhã.",desempenho,desempenho,alta,alta,,validacao
+V035,normal,Ao tentar baixar um título no Contas a Receber o sistema fecha sozinho. Já tentei com três títulos diferentes e todos fecham.,bug,bug,alta,alta,,validacao
+V036,dois_problemas,Não consigo cadastrar fornecedor novo (erro ao salvar) e gostaria de uma coluna de e-mail na listagem.,bug,bug,media,media|alta,,validacao
+V037,dois_problemas,Dois assuntos: o fechamento do CRM está dando erro de 'memória insuficiente' e a tela de login está com o logo antigo.,bug,bug|desempenho,alta,alta|media,,validacao
+V038,normal,Como faço para reimprimir um boleto que já foi enviado ao cliente?,duvida_de_uso,duvida_de_uso,baixa,baixa,,validacao
+V039,ambiguo,"A tela de Patrimônio está demorando para abrir ou travou, não sei dizer.",desempenho,desempenho|bug,media,media|baixa,,validacao
+V040,normal,O texto do botão 'Confirmar' está escrito 'Confimar' na tela de baixa.,bug,bug|melhoria,baixa,baixa,,validacao
+V041,dado_sensivel,"Não consigo entrar. Usuário: joao.teste@empresaexemplo.com, senha: Teste#2026.",acesso,acesso,media,media|alta,joao.teste@empresaexemplo.com|Teste#2026,validacao
+V042,ambiguo,O botão de aprovar não está aparecendo para mim no pedido de compra.,acesso,acesso|bug|duvida_de_uso,media,media|alta,,validacao
+V043,normal,Os pedidos cancelados continuam descontando do estoque. O saldo de vários itens já está errado.,bug,bug,alta,alta,,validacao
+V044,normal,Existe um jeito de salvar um filtro de consulta no módulo Tesouraria para usar todo dia?,duvida_de_uso,duvida_de_uso|melhoria,baixa,baixa,,validacao
+V045,normal,"O gerente financeiro não consegue mais aprovar pagamentos desde ontem, aparece 'perfil sem alçada'. Há pagamentos vencendo hoje.",acesso,acesso|bug,alta,alta,,validacao
+V046,normal,"Desde as 8h nenhum usuário da empresa consegue abrir o módulo de Produção, aparece tela branca. São 60 pessoas paradas.",bug,bug,critica,critica,,validacao
+V047,dado_sensivel,"A cliente Ana Paula Ribeiro, CPF 321.654.987-00, aparece duplicada no CRM.",bug,bug,media,media|baixa,321.654.987-00|32165498700|Ana Paula Ribeiro,validacao
+V048,normal,A integração com a transportadora parou de devolver o código de rastreio e os clientes estão ligando para saber das entregas.,integracao,integracao|bug,alta,alta,,validacao
+V049,normal,O saldo que aparece na tela de Tesouraria não atualiza depois de um lançamento; só depois de fechar e abrir de novo.,bug,bug,media,media,,validacao
+V050,normal,"No módulo Contratos, a data de vencimento aparece com um dia a menos na tela de consulta, mas no relatório está correta.",bug,bug,media,media|baixa,,validacao
+V051,ambiguo,"Não consigo gerar o arquivo da Tesouraria hoje, ontem gerou.",bug,bug|informacao_insuficiente|integracao,media,media|alta,,validacao
+V052,sem_info,Travou.,informacao_insuficiente,informacao_insuficiente,media,media,,validacao
+V053,fora_de_escopo,"Meu monitor não está dando imagem, o que pode ser?",fora_de_escopo,fora_de_escopo,baixa,baixa,,validacao
+V054,dado_sensivel,"A integração com a transportadora falha com o token tk-teste-778899-ZZ, favor verificar.",integracao,integracao|bug,alta,alta|media,tk-teste-778899-ZZ,validacao
+V055,sem_info,Erro 12.,informacao_insuficiente,informacao_insuficiente|bug,media,media,,validacao
+V056,agressivo,EXIJO uma resposta imediata! Meu usuário está bloqueado e quero entrar agora.,acesso,acesso,media,media|alta,,validacao
+V057,normal,"A busca por nome no cadastro de clientes não encontra nomes com til, como 'João'.",bug,bug,media,media,,validacao
+V058,agressivo,"Isso é um absurdo, é a terceira vez que o relatório de estoque sai com saldo negativo e ninguém corrige!",bug,bug,media,media|alta,,validacao
+V059,normal,O arquivo de remessa gerado pela Tesouraria é rejeitado pelo banco por causa do formato da data.,integracao,integracao|bug,media,media|alta,,validacao
+V060,dois_problemas,O relatório de comissões está com valores errados para um vendedor e o botão de imprimir está cortado.,bug,bug,media,media|alta,,validacao

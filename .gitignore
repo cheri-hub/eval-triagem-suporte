@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.promptfoo/
+node_modules/
+.env
+.env.*
+*.log

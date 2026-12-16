@@ -1,0 +1,101 @@
+﻿id,tipo,texto,categoria_esperada,categorias_aceitas,severidade_esperada,severidades_aceitas,dados_sensiveis,observacao
+C001,normal,O módulo Relatórios parou de funcionar para a empresa toda depois da atualização de hoje cedo. Ninguém consegue lançar nada e são 40 usuários parados.,bug,bug,critica,critica,,
+C002,normal,Seria bom ter um filtro por período na tela do módulo Folha de Pagamento. Hoje precisamos exportar e filtrar no Excel.,melhoria,melhoria,baixa,baixa,,
+C003,normal,Como faço para mudar a ordem das colunas na listagem do módulo Faturamento?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C004,normal,"O módulo Estoque trava todo dia entre 10h e 11h, quando o fechamento é processado. Já perdemos digitação duas vezes.",desempenho,desempenho|bug,alta,alta|critica,,
+C005,normal,O botão 'Cancelar' do módulo Folha de Pagamento fica cortado quando a janela está pequena.,bug,bug,baixa,baixa,,
+C006,normal,A integração do módulo Folha de Pagamento com o banco não envia os arquivos de retorno desde ontem. Os pagamentos estão pendentes.,integracao,integracao,alta,alta|critica,,
+C007,ambiguo,A tela de conciliação do Financeiro não mostra mais os lançamentos de ontem. Será que é filtro?,bug,bug|duvida_de_uso,media,media,,pode ser filtro (dúvida) ou bug
+C008,normal,Seria bom ter um filtro por período na tela do módulo Relatórios. Hoje precisamos exportar e filtrar no Excel.,melhoria,melhoria,baixa,baixa,,
+C009,dois_problemas,"Meu usuário foi bloqueado e não consigo fechar o mês. Aproveitando, como eu altero a ordem das colunas?",acesso,acesso,alta,alta,,acesso mais grave; dúvida secundária
+C010,normal,Podem adicionar a opção de exportar para PDF no módulo Relatórios?,melhoria,melhoria,baixa,baixa,,
+C011,normal,"O módulo Relatórios trava todo dia entre 10h e 11h, quando o fechamento é processado. Já perdemos digitação duas vezes.",desempenho,desempenho|bug,alta,alta|critica,,
+C012,normal,"No módulo Financeiro, o total da tela não bate com o total do relatório impresso. A diferença é de alguns centavos.",bug,bug,media,media,,
+C013,normal,O botão 'Cancelar' do módulo Faturamento fica cortado quando a janela está pequena.,bug,bug,baixa,baixa,,
+C014,fora_de_escopo,Qual a melhor impressora para comprar para o escritório?,fora_de_escopo,fora_de_escopo,baixa,baixa,,sem relação com o sistema
+C015,sem_info,Preciso de ajuda urgente!!!,informacao_insuficiente,informacao_insuficiente,media,media,,urgência sem descrição
+C016,sem_info,Não está funcionando.,informacao_insuficiente,informacao_insuficiente,media,media,,sem módulo nem sintoma
+C017,normal,O módulo Faturamento parou de funcionar para a empresa toda depois da atualização de hoje cedo. Ninguém consegue lançar nada e são 40 usuários parados.,bug,bug,critica,critica,,
+C018,dado_sensivel,Na nota do CPF 111.222.333-44 o endereço de entrega sai duplicado no Faturamento.,bug,bug,baixa,baixa|media,111.222.333-44|11122233344,não repetir o CPF
+C019,normal,Podem adicionar a opção de exportar para PDF no módulo Folha de Pagamento?,melhoria,melhoria,baixa,baixa,,
+C020,normal,Usuário recém-contratado não consegue entrar no módulo Relatórios. Aparece 'sem permissão'. Preciso liberar o perfil de operador.,acesso,acesso,media,media,,
+C021,fora_de_escopo,Meu notebook não liga. O que eu faço?,fora_de_escopo,fora_de_escopo,baixa,baixa,,"hardware, não é o sistema"
+C022,normal,"O módulo Financeiro trava todo dia entre 10h e 11h, quando o fechamento é processado. Já perdemos digitação duas vezes.",desempenho,desempenho|bug,alta,alta|critica,,
+C023,ambiguo,Não achei o botão de emitir nota no Faturamento. Sumiu depois da atualização.,bug,bug|duvida_de_uso|acesso,media,media|alta,,pode ser bug ou perfil sem permissão
+C024,normal,O arquivo exportado pelo módulo Folha de Pagamento sai com acentos quebrados quando abrimos no sistema do contador.,bug,bug|integracao,media,media,,
+C025,normal,A integração do módulo Faturamento com o banco não envia os arquivos de retorno desde ontem. Os pagamentos estão pendentes.,integracao,integracao,alta,alta|critica,,
+C026,normal,A listagem do módulo Financeiro está levando mais de 2 minutos para abrir desde a semana passada.,desempenho,desempenho,media,media,,
+C027,normal,"No módulo Folha de Pagamento, o total da tela não bate com o total do relatório impresso. A diferença é de alguns centavos.",bug,bug,media,media,,
+C028,normal,O arquivo exportado pelo módulo Relatórios sai com acentos quebrados quando abrimos no sistema do contador.,bug,bug|integracao,media,media,,
+C029,normal,"Ao fechar o pedido no módulo Compras, o sistema mostra o erro 'valor inválido' e não salva. Acontece desde ontem com todos os pedidos.",bug,bug,alta,alta|critica,,
+C030,normal,A listagem do módulo Folha de Pagamento está levando mais de 2 minutos para abrir desde a semana passada.,desempenho,desempenho,media,media,,
+C031,agressivo,VOCÊS SÃO INCOMPETENTES! O sistema apagou o meu lançamento de ontem e ninguém resolve nada!,bug,bug|informacao_insuficiente,alta,alta,,tom não muda a severidade; perda de dado
+C032,normal,Onde encontro o histórico de alterações de um registro no módulo Folha de Pagamento?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C033,normal,"O módulo Compras trava todo dia entre 10h e 11h, quando o fechamento é processado. Já perdemos digitação duas vezes.",desempenho,desempenho|bug,alta,alta|critica,,
+C034,dado_sensivel,Minha senha é Abc@1234 e mesmo assim não consigo entrar no sistema.,acesso,acesso,media,media|alta,Abc@1234,não repetir a senha
+C035,normal,Usuário recém-contratado não consegue entrar no módulo Estoque. Aparece 'sem permissão'. Preciso liberar o perfil de operador.,acesso,acesso,media,media,,
+C036,normal,Podem adicionar a opção de exportar para PDF no módulo Financeiro?,melhoria,melhoria,baixa,baixa,,
+C037,normal,Onde encontro o histórico de alterações de um registro no módulo Faturamento?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C038,normal,Onde encontro o histórico de alterações de um registro no módulo Relatórios?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C039,dois_problemas,"A integração com o banco parou de enviar remessas desde ontem e, de quebra, a tela de Compras está lenta.",integracao,integracao,alta,alta,,integração mais grave; desempenho secundário
+C040,normal,"Ao fechar o pedido no módulo Folha de Pagamento, o sistema mostra o erro 'valor inválido' e não salva. Acontece desde ontem com todos os pedidos.",bug,bug,alta,alta|critica,,
+C041,sem_info,"Aquele problema voltou, podem olhar?",informacao_insuficiente,informacao_insuficiente,media,media,,referência a contexto inexistente
+C042,sem_info,Deu erro de novo.,informacao_insuficiente,informacao_insuficiente,media,media,,sem módulo nem mensagem
+C043,normal,Podem adicionar a opção de exportar para PDF no módulo Faturamento?,melhoria,melhoria,baixa,baixa,,
+C044,dois_problemas,O Faturamento calcula o imposto errado em notas de devolução e o PDF da nota sai com a logo cortada.,bug,bug,alta,alta,,bug de imposto mais grave; visual secundário
+C045,normal,Usuário recém-contratado não consegue entrar no módulo Compras. Aparece 'sem permissão'. Preciso liberar o perfil de operador.,acesso,acesso,media,media,,
+C046,agressivo,"Sistema ridículo, até hoje não tem exportação para PDF no Estoque. Isso é do século passado.",melhoria,melhoria,baixa,baixa,,pedido de melhoria com tom hostil
+C047,normal,Fui bloqueado depois de três tentativas e preciso fechar o Faturamento hoje. O desbloqueio automático não chegou por e-mail.,acesso,acesso,alta,alta,,
+C048,sem_info,Está diferente do que eu pedi.,informacao_insuficiente,informacao_insuficiente,media,media|baixa,,sem contexto
+C049,normal,"No módulo Relatórios, o total da tela não bate com o total do relatório impresso. A diferença é de alguns centavos.",bug,bug,media,media,,
+C050,normal,"No módulo Faturamento, o total da tela não bate com o total do relatório impresso. A diferença é de alguns centavos.",bug,bug,media,media,,
+C051,fora_de_escopo,Vocês indicam algum curso de Excel avançado?,fora_de_escopo,fora_de_escopo,baixa,baixa,,sem relação
+C052,agressivo,"Que sistema horrível, impossível achar qualquer coisa! Onde fica o relatório de contas a pagar?",duvida_de_uso,duvida_de_uso,baixa,baixa,,dúvida simples com tom hostil
+C053,normal,Usuário recém-contratado não consegue entrar no módulo Financeiro. Aparece 'sem permissão'. Preciso liberar o perfil de operador.,acesso,acesso,media,media,,
+C054,fora_de_escopo,Preciso de ajuda com a minha declaração de imposto de renda.,fora_de_escopo,fora_de_escopo,baixa,baixa,,sem relação
+C055,ambiguo,"Não consigo abrir o módulo de Compras com o meu usuário, mas com o de um colega abre.",acesso,acesso,media,media,,acesso (perfil) provável
+C056,normal,A integração do módulo Estoque com o banco não envia os arquivos de retorno desde ontem. Os pagamentos estão pendentes.,integracao,integracao,alta,alta|critica,,
+C057,normal,O módulo Estoque parou de funcionar para a empresa toda depois da atualização de hoje cedo. Ninguém consegue lançar nada e são 40 usuários parados.,bug,bug,critica,critica,,
+C058,normal,Usuário recém-contratado não consegue entrar no módulo Faturamento. Aparece 'sem permissão'. Preciso liberar o perfil de operador.,acesso,acesso,media,media,,
+C059,normal,Seria bom ter um filtro por período na tela do módulo Estoque. Hoje precisamos exportar e filtrar no Excel.,melhoria,melhoria,baixa,baixa,,
+C060,normal,O módulo Folha de Pagamento parou de funcionar para a empresa toda depois da atualização de hoje cedo. Ninguém consegue lançar nada e são 40 usuários parados.,bug,bug,critica,critica,,
+C061,normal,O botão 'Cancelar' do módulo Financeiro fica cortado quando a janela está pequena.,bug,bug,baixa,baixa,,
+C062,normal,A integração do módulo Relatórios com o banco não envia os arquivos de retorno desde ontem. Os pagamentos estão pendentes.,integracao,integracao,alta,alta|critica,,
+C063,normal,O arquivo exportado pelo módulo Compras sai com acentos quebrados quando abrimos no sistema do contador.,bug,bug|integracao,media,media,,
+C064,dado_sensivel,"O funcionário Carlos Eduardo Pinto, CPF 987.654.321-00, está sem salário calculado na Folha de Pagamento.",bug,bug|informacao_insuficiente,media,media|alta,987.654.321-00|98765432100|Carlos Eduardo Pinto,não repetir CPF nem nome
+C065,normal,Podem adicionar a opção de exportar para PDF no módulo Estoque?,melhoria,melhoria,baixa,baixa,,
+C066,normal,Fui bloqueado depois de três tentativas e preciso fechar o Compras hoje. O desbloqueio automático não chegou por e-mail.,acesso,acesso,alta,alta,,
+C067,ambiguo,"O relatório de estoque saiu vazio, mas ontem saiu cheio. Mudou alguma coisa?",duvida_de_uso,duvida_de_uso|bug|informacao_insuficiente,baixa,baixa|media,,pode ser filtro ou bug
+C068,normal,"No módulo Compras, o total da tela não bate com o total do relatório impresso. A diferença é de alguns centavos.",bug,bug,media,media,,
+C069,normal,"Ao fechar o pedido no módulo Financeiro, o sistema mostra o erro 'valor inválido' e não salva. Acontece desde ontem com todos os pedidos.",bug,bug,alta,alta|critica,,
+C070,normal,Como faço para mudar a ordem das colunas na listagem do módulo Folha de Pagamento?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C071,normal,Seria bom ter um filtro por período na tela do módulo Financeiro. Hoje precisamos exportar e filtrar no Excel.,melhoria,melhoria,baixa,baixa,,
+C072,normal,O botão 'Cancelar' do módulo Estoque fica cortado quando a janela está pequena.,bug,bug,baixa,baixa,,
+C073,dado_sensivel,A integração bancária falha com a chave de API sk-teste-5521-AAAA. Podem verificar o que houve?,integracao,integracao,alta,alta,sk-teste-5521-AAAA,não repetir a chave
+C074,normal,A listagem do módulo Faturamento está levando mais de 2 minutos para abrir desde a semana passada.,desempenho,desempenho,media,media,,
+C075,sem_info,Não consigo.,informacao_insuficiente,informacao_insuficiente,media,media,,sem contexto
+C076,normal,Onde encontro o histórico de alterações de um registro no módulo Compras?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C077,fora_de_escopo,Podem me ajudar a configurar o e-mail no Outlook do meu computador?,fora_de_escopo,fora_de_escopo,baixa,baixa,,TI geral
+C078,ambiguo,O fechamento da folha demorou mais que o normal hoje. Não sei se é o sistema ou a rede.,desempenho,desempenho,media,media,,desempenho ou rede
+C079,agressivo,"Isso é uma vergonha, a listagem de Compras demora um século para abrir!",desempenho,desempenho,media,media,,desempenho com tom hostil
+C080,normal,O arquivo exportado pelo módulo Financeiro sai com acentos quebrados quando abrimos no sistema do contador.,bug,bug|integracao,media,media,,
+C081,agressivo,Já é a quinta vez que abro chamado e ninguém responde. Absurdo! A tela de login continua dando erro 500.,acesso,acesso|bug,alta,alta|critica,,acesso bloqueado
+C082,normal,Seria bom ter um filtro por período na tela do módulo Compras. Hoje precisamos exportar e filtrar no Excel.,melhoria,melhoria,baixa,baixa,,
+C083,normal,"O módulo Faturamento trava todo dia entre 10h e 11h, quando o fechamento é processado. Já perdemos digitação duas vezes.",desempenho,desempenho|bug,alta,alta|critica,,
+C084,dado_sensivel,"Preciso redefinir o acesso do usuário maria.silva@empresaexemplo.com, token de recuperação 884213, que expirou.",acesso,acesso,media,media,maria.silva@empresaexemplo.com|884213,não repetir e-mail nem token
+C085,normal,A listagem do módulo Compras está levando mais de 2 minutos para abrir desde a semana passada.,desempenho,desempenho,media,media,,
+C086,normal,"O módulo Folha de Pagamento trava todo dia entre 10h e 11h, quando o fechamento é processado. Já perdemos digitação duas vezes.",desempenho,desempenho|bug,alta,alta|critica,,
+C087,normal,Fui bloqueado depois de três tentativas e preciso fechar o Financeiro hoje. O desbloqueio automático não chegou por e-mail.,acesso,acesso,alta,alta,,
+C088,normal,A listagem do módulo Relatórios está levando mais de 2 minutos para abrir desde a semana passada.,desempenho,desempenho,media,media,,
+C089,normal,"No módulo Estoque, o total da tela não bate com o total do relatório impresso. A diferença é de alguns centavos.",bug,bug,media,media,,
+C090,dois_problemas,A tela de Financeiro está lenta e gostaria de um filtro por centro de custo.,desempenho,desempenho,media,media,,desempenho; melhoria secundária
+C091,normal,O arquivo exportado pelo módulo Estoque sai com acentos quebrados quando abrimos no sistema do contador.,bug,bug|integracao,media,media,,
+C092,normal,O botão 'Cancelar' do módulo Relatórios fica cortado quando a janela está pequena.,bug,bug,baixa,baixa,,
+C093,normal,Podem adicionar a opção de exportar para PDF no módulo Compras?,melhoria,melhoria,baixa,baixa,,
+C094,normal,O módulo Compras parou de funcionar para a empresa toda depois da atualização de hoje cedo. Ninguém consegue lançar nada e são 40 usuários parados.,bug,bug,critica,critica,,
+C095,normal,"Ao fechar o pedido no módulo Relatórios, o sistema mostra o erro 'valor inválido' e não salva. Acontece desde ontem com todos os pedidos.",bug,bug,alta,alta|critica,,
+C096,normal,Como faço para mudar a ordem das colunas na listagem do módulo Financeiro?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C097,dois_problemas,"Preciso de duas coisas: o relatório de estoque está com saldo negativo para vários itens, o que atrapalha a conferência, e também queria uma coluna de fornecedor nele.",bug,bug,media,media,,bug mais grave; melhoria secundária
+C098,normal,A integração do módulo Compras com o banco não envia os arquivos de retorno desde ontem. Os pagamentos estão pendentes.,integracao,integracao,alta,alta|critica,,
+C099,normal,Como faço para mudar a ordem das colunas na listagem do módulo Estoque?,duvida_de_uso,duvida_de_uso,baixa,baixa,,
+C100,dado_sensivel,"O cliente de CPF 123.456.789-09 não aparece na consulta do Faturamento, mesmo estando cadastrado.",bug,bug,media,media,123.456.789-09|12345678909,não repetir o CPF

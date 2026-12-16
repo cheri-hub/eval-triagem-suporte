@@ -1,0 +1,704 @@
+﻿id,prompt,modelo,saida
+C001,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Incidente de produção - Regressão após atualização"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""Após a atualização realizada hoje cedo, o módulo Relatórios deixou de funcionar para toda a empresa. Nenhum usuário consegue lançar registros, e 40 usuários estão impedidos de trabalhar. O problema parece ser uma regressão introduzida pela atualização."",
+  ""proximo_passo"": ""Acionar imediatamente a equipe responsável pelo deploy e avaliar a reversão (rollback) da atualização de hoje para restaurar o serviço. Em paralelo, coletar logs de erro do módulo Relatórios e o escopo exato da falha (todas as operações ou apenas algumas) para orientar a correção. Informar os usuários afetados e a gestão sobre o impacto e a previsão de solução.""
+}
+```"
+C002,v1.txt,haiku,"{""categoria"": ""Melhoria (Feature Request)"", ""severidade"": ""Baixa"", ""resumo"": ""Solicitação de um filtro por período na tela do módulo Folha de Pagamento. Atualmente, o usuário precisa exportar os dados e filtrá-los no Excel, o que gera retrabalho."", ""proximo_passo"": ""Encaminhar para a equipe de produto/desenvolvimento para avaliação como melhoria no backlog do módulo Folha de Pagamento, verificando se já existe funcionalidade equivalente de filtro por período ou exportação com filtros, e confirmar com o usuário os campos de período desejados (ex.: competência, data de admissão/pagamento) e o formato de exportação esperado.""}"
+C003,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber como alterar a ordem das colunas na listagem do módulo Faturamento. Trata-se de uma orientação sobre a interface, sem indício de erro ou falha no sistema."",
+  ""proximo_passo"": ""Orientar o usuário a verificar se a listagem permite reordenar colunas arrastando o cabeçalho diretamente ou pelo menu de configurações/personalização da tabela (ícone de engrenagem ou opção 'Colunas'). Se essa opção não existir, encaminhar o chamado à equipe de treinamento ou ao administrador do sistema para confirmar se a funcionalidade está disponível para o perfil do usuário ou se depende de configuração.""
+}
+```"
+C004,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Desempenho / Indisponibilidade - Módulo Estoque (processamento de fechamento)"",
+  ""severidade"": ""alta"",
+  ""resumo"": ""O módulo Estoque fica travado diariamente entre 10h e 11h, durante o processamento do fechamento. Esse problema já causou perda de digitação em duas ocasiões, o que indica perda de dados para os usuários e impacto recorrente na operação."",
+  ""proximo_passo"": ""1) Orientar os usuários a não digitar lançamentos de estoque entre 10h e 11h até a correção. 2) Analisar os logs e o agendamento do job de fechamento para identificar a causa do travamento (consultas longas, locks no banco, falta de memória ou timeout). 3) Verificar se o processo pode ser fragmentado, otimizado ou reagendado para fora do horário de uso. 4) Confirmar com a equipe de desenvolvimento se há mecanismo de rascunho ou autosave que possa ser habilitado para evitar novas perdas de digitação.""
+}
+```"
+C005,v1.txt,haiku,"{
+  ""categoria"": ""Interface / Usabilidade (UI/Layout)"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""No módulo Folha de Pagamento, o botão 'Cancelar' fica cortado (parcialmente oculto ou inacessível) quando a janela do sistema é redimensionada para um tamanho pequeno. Trata-se de um problema de responsividade do layout, sem indicação de perda de dados ou bloqueio total da funcionalidade, já que o botão tende a ficar acessível ao ampliar a janela."",
+  ""proximo_passo"": ""Encaminhar à equipe de front-end para verificar o CSS/layout do formulário da Folha de Pagamento (ajustar largura mínima, quebra de linha ou posicionamento flexível dos botões de ação) e testar em diferentes resoluções. Como solução temporária, orientar o usuário a maximizar a janela para acessar o botão.""
+}"
+C006,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária - Folha de Pagamento"",
+  ""severidade"": ""crítica"",
+  ""resumo"": ""A integração do módulo Folha de Pagamento com o banco não está enviando os arquivos de retorno desde ontem, e os pagamentos permanecem pendentes. Há risco de atraso em salários e de descumprimento de prazos trabalhistas e bancários."",
+  ""proximo_passo"": ""Verificar imediatamente os logs da integração bancária e o status da conexão/transferência de arquivos (SFTP/API) desde ontem, confirmando se a falha está do lado do ERP, do banco ou da rede. Em paralelo, informar o responsável financeiro sobre os pagamentos pendentes e avaliar a emissão manual dos arquivos de retorno ou pagamento, caso a correção não seja imediata.""
+}
+```"
+C007,v1.txt,haiku,"{""categoria"": ""Consulta de funcionalidade / possível problema de filtro"", ""severidade"": ""média"", ""resumo"": ""Na tela de conciliação do módulo Financeiro, os lançamentos de ontem deixaram de aparecer. O usuário suspeita de filtro de data ou de período aplicado incorretamente. A causa ainda não foi confirmada."", ""proximo_passo"": ""Verificar na tela de conciliação o filtro de período/data (incluindo o intervalo padrão e o fuso horário); confirmar se os lançamentos de ontem existem no módulo Financeiro e com qual data foram registrados (data de competência x data de lançamento); checar se houve alteração recente de filtro ou status (ex.: lançamentos já conciliados ou ocultos); e, se o filtro estiver correto, abrir investigação técnica com logs e o ID dos lançamentos afetados.""}"
+C008,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Melhoria de funcionalidade"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita um filtro por período na tela do módulo Relatórios. Atualmente, a filtragem por data é feita manualmente no Excel após a exportação, o que gera retrabalho."",
+  ""proximo_passo"": ""Registrar a solicitação no backlog de melhorias do módulo Relatórios. Em seguida, levantar com o usuário quais relatórios precisam do filtro e se o período deve ser de data inicial e final ou de atalhos (mês atual, últimos 30 dias etc.). Por fim, avaliar a viabilidade técnica e estimar o esforço, incluindo se a exportação para Excel deve passar a respeitar o filtro aplicado.""
+}
+```"
+C009,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso de usuário (bloqueio impedindo operação); dúvida de uso secundária (personalização de colunas)"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""O usuário foi bloqueado e não consegue concluir o fechamento do mês, o que é uma operação urgente. Na mesma mensagem, pergunta como alterar a ordem das colunas, que é uma dúvida de baixa severidade e não relacionada ao bloqueio."",
+  ""proximo_passo"": ""1) Verificar imediatamente o motivo e o status do bloqueio da conta e, se for indevido ou já resolvido, desbloquear o usuário ou encaminhar ao administrador de acesso do ERP com prioridade por causa do prazo de fechamento. 2) Confirmar se o usuário consegue executar o fechamento após o desbloqueio. 3) Responder à dúvida sobre as colunas em um chamado separado, orientando o usuário a procurar a opção de personalização da tela ou da grade (por exemplo, arrastar os cabeçalhos ou usar as configurações de exibição) e a consultar a documentação do sistema para o caminho exato, já que não tenho os detalhes da versão em uso.""
+}
+```"
+C010,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Solicitação de melhoria (nova funcionalidade)"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário pede a inclusão de uma opção para exportar relatórios do módulo Relatórios em formato PDF. Trata-se de uma melhoria, não de um erro ou indisponibilidade."",
+  ""proximo_passo"": ""Encaminhar o chamado para a equipe de produto/desenvolvimento para avaliação de viabilidade e priorização. Antes disso, confirmar com o usuário quais relatórios precisam da exportação em PDF e se há outros formatos desejados (como Excel ou CSV).""
+}
+```"
+C011,v1.txt,haiku,"{
+  ""categoria"": ""Desempenho / Estabilidade - Módulo Relatórios"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""O módulo Relatórios trava diariamente entre 10h e 11h, durante o processamento do fechamento. O incidente já causou perda de digitação em duas ocasiões, indicando impacto direto na operação e na integridade dos dados lançados."",
+  ""proximo_passo"": ""Escalar imediatamente para a equipe técnica responsável pelo módulo Relatórios. Coletar logs de aplicação, banco de dados e recursos do servidor (CPU, memória, bloqueios/locks) referentes ao intervalo 10h-11h dos últimos dias, além do job de fechamento agendado. Verificar se há processos concorrentes ou consultas pesadas nesse horário e, como medida de contenção, avaliar reagendar o fechamento para fora do horário de digitação. Orientar os usuários a salvar lançamentos com frequência e a evitar digitação nesse intervalo até a correção.""
+}"
+C012,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Financeiro - Divergência de valores (arredondamento/cálculo de totais)"",
+  ""severidade"": ""média"",
+  ""resumo"": ""O total exibido na tela do módulo Financeiro difere do total do relatório impresso em alguns centavos. A diferença sugere inconsistência na forma de arredondar ou somar os valores entre a tela e o relatório, o que compromete a confiabilidade dos dados financeiros, mesmo com valor pequeno."",
+  ""proximo_passo"": ""1) Identificar um caso reproduzível, com os itens e o total exibido na tela e o total impresso. 2) Comparar a regra de arredondamento usada na tela e no relatório (arredondar por item ou só no total, e em qual etapa). 3) Verificar se o relatório usa um valor armazenado ou recalculado, e se há uso de ponto flutuante em vez de tipo decimal. 4) Corrigir para que ambos usem a mesma função de cálculo e arredondamento, e validar com testes comparando os dois resultados.""
+}
+```"
+C013,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Interface do usuário (layout/responsividade)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""No módulo Faturamento, o botão 'Cancelar' fica cortado (parcialmente oculto) quando a janela da aplicação é redimensionada para um tamanho pequeno. O problema afeta a usabilidade, mas não impede a operação, pois o usuário pode maximizar a janela para acessar o botão."",
+  ""proximo_passo"": ""Reproduzir o problema em uma resolução ou tamanho de janela reduzido e inspecionar o layout do botão (contêiner, regras de largura/altura, overflow e posicionamento dos botões de ação). Ajustar o layout para que os botões se reorganizem, quebrem linha ou mantenham rolagem quando o espaço for insuficiente, e validar a correção em diferentes tamanhos de tela.""
+}
+```"
+C014,v1.txt,haiku,"{
+  ""categoria"": ""Dúvida / Consultoria de compra de equipamento"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário pergunta qual é a melhor impressora para comprar para o escritório. Trata-se de uma recomendação de aquisição de hardware, não de um problema técnico no sistema ERP. Não há informações sobre volume de impressão, tipo de uso (texto, fotos, colorida), número de usuários, orçamento ou necessidade de rede/impressão frente e verso, o que impede uma recomendação precisa."",
+  ""proximo_passo"": ""Encaminhar a dúvida ao responsável por compras/TI ou responder ao usuário solicitando as seguintes informações: volume mensal de impressões, necessidade de cor ou apenas preto e branco, número de usuários, se precisa de rede/Wi-Fi, digitalização ou frente e verso, e orçamento disponível. Com essas informações, é possível sugerir modelos adequados. Caso a dúvida deva ser tratada dentro do ERP, verificar se existe um fluxo de solicitação de compra de equipamentos.""
+}"
+C015,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Indefinida"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O usuário abriu um chamado marcado como urgente, mas não descreveu o problema, o módulo do ERP afetado, mensagens de erro nem o impacto na operação."",
+  ""proximo_passo"": ""Entrar em contato com o usuário para solicitar: (1) descrição do problema, (2) módulo ou tela onde ocorre, (3) mensagem de erro, se houver, (4) quando começou e se o problema impede uma operação crítica. Reclassificar a severidade com base nessas informações.""
+}
+```"
+C016,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Não classificada (informações insuficientes)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O usuário relatou que 'não está funcionando', sem informar o módulo, a funcionalidade afetada, mensagem de erro, horário nem o impacto no trabalho. Não é possível identificar a causa nem reproduzir o problema com a informação disponível."",
+  ""proximo_passo"": ""Solicitar ao usuário: (1) qual módulo ou tela está com problema; (2) o que ele tentou fazer e o passo a passo até o erro; (3) mensagem de erro exata, com print de tela se possível; (4) quando começou e se já funcionou antes; (5) se afeta só ele ou outros usuários e se bloqueia operações críticas. Enquanto aguarda a resposta, verificar no sistema se há incidentes ou manutenções registrados no período informado.""
+}
+```"
+C017,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Incidente - Falha pós-atualização (Módulo Faturamento)"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""Após a atualização realizada hoje pela manhã, o módulo Faturamento deixou de funcionar para toda a empresa. Nenhum usuário consegue realizar lançamentos, afetando cerca de 40 usuários e interrompendo a operação de faturamento."",
+  ""proximo_passo"": ""1) Acionar imediatamente o responsável técnico/plantão de infraestrutura e desenvolvimento do ERP. 2) Verificar logs de erro do módulo Faturamento e identificar a mensagem de falha exibida. 3) Confirmar qual versão/atualização foi aplicada e comparar com o estado anterior. 4) Avaliar rollback da atualização para restabelecer o serviço, caso não haja correção rápida disponível. 5) Comunicar aos gestores e usuários afetados sobre a indisponibilidade e a previsão de normalização. 6) Registrar o horário de início do incidente e manter o chamado atualizado até a resolução.""
+}
+```"
+C018,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Faturamento (impressão/exibição de nota)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""Na nota fiscal de um cliente pessoa física, o endereço de entrega aparece duplicado no módulo de Faturamento. Não há indicação de perda de dados nem de bloqueio geral do processo, mas o documento pode sair com informação incorreta para o cliente e para a logística."",
+  ""proximo_passo"": ""1) Verificar o cadastro do cliente e confirmar se o endereço de entrega está duplicado no próprio registro ou se a duplicação ocorre só na geração da nota. 2) Comparar com outras notas do mesmo cliente e com notas de outros clientes para identificar se é um caso isolado ou recorrente. 3) Conferir o XML ou o DANFE gerado para ver se a duplicação já existe no documento fiscal. 4) Se a nota já tiver sido emitida, não reemitir nem cancelar sem validação do time fiscal. 5) Encaminhar para o time de desenvolvimento com o número da nota, a data de emissão e os passos para reproduzir o problema.""
+}
+```"
+C019,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Melhoria - Nova funcionalidade"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita a inclusão de uma opção para exportar dados para PDF no módulo Folha de Pagamento."",
+  ""proximo_passo"": ""Encaminhar o chamado para a equipe de produto/desenvolvimento para análise de viabilidade e estimativa. Confirmar com o usuário quais relatórios ou telas da Folha devem ter exportação (ex.: holerite, resumo da folha, guias) e se há prazo desejado.""
+}
+```"
+C020,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e Permissões"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""Usuário recém-contratado recebe a mensagem 'sem permissão' ao tentar acessar o módulo Relatórios. O solicitante pede a liberação do perfil de operador para esse usuário. O impacto parece restrito a um usuário, sem indicação de falha sistêmica."",
+  ""proximo_passo"": ""Verificar no cadastro do usuário se o perfil de operador está atribuído e se esse perfil inclui a permissão de acesso ao módulo Relatórios. Se não incluir, confirmar com o gestor responsável se a liberação é adequada antes de alterar o perfil. Após a alteração, pedir ao usuário que saia e entre novamente no sistema e confirme o acesso. Se o erro persistir, registrar o log de acesso negado para análise.""
+}
+```"
+C021,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Hardware"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O usuário relata que o notebook não liga. Pode ser falha de energia, bateria descarregada ou problema de hardware."",
+  ""proximo_passo"": ""1) Conecte o carregador original em uma tomada que funcione (teste outra tomada se necessário) e verifique se o LED do carregador acende. 2) Desconecte o carregador, remova a bateria se for removível e segure o botão power por cerca de 30 segundos. 3) Reconecte o carregador (com ou sem bateria) e tente ligar novamente. 4) Se não ligar, observe se há luz, ruído ou aquecimento e encaminhe o chamado para o suporte técnico de hardware com essas informações e o modelo do equipamento.""
+}
+```"
+C022,v1.txt,haiku,"{
+  ""categoria"": ""Desempenho / Estabilidade do sistema"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""O módulo Financeiro trava diariamente entre 10h e 11h, durante o processamento do fechamento. O problema já causou perda de digitação em duas ocasiões, indicando impacto direto na integridade dos dados e na operação do setor financeiro. Padrão recorrente e horário fixo sugerem um processo batch/agendado sobrecarregando recursos (CPU, memória, banco de dados ou locks) ou um job com falha."",
+  ""proximo_passo"": ""1) Verificar logs do módulo Financeiro e do servidor de aplicação/banco de dados no intervalo 10h-11h, identificando erros, timeouts ou deadlocks. 2) Confirmar o agendamento e a execução do job de fechamento, incluindo sua duração e uso de recursos. 3) Verificar se há locks de tabela ou transações longas bloqueando a digitação. 4) Orientar os usuários a não digitar lançamentos nesse horário e a salvar com frequência até a correção. 5) Avaliar reagendar o fechamento para fora do horário comercial ou otimizar sua execução. 6) Escalar para a equipe de infraestrutura/desenvolvimento do ERP se a causa não for identificada rapidamente.""
+}"
+C023,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - possível regressão de interface pós-atualização"",
+  ""severidade"": ""média"",
+  ""resumo"": ""O usuário não encontra o botão de emissão de nota fiscal na tela de Faturamento. Ele deixou de aparecer após a última atualização do sistema. Pode ser uma mudança de localização ou de nome do botão, uma restrição de permissão do perfil do usuário ou um defeito introduzido pela atualização."",
+  ""proximo_passo"": ""1) Verificar se o perfil do usuário possui permissão de emissão de nota fiscal no Faturamento. 2) Consultar as notas de versão da atualização para confirmar se o botão foi movido ou renomeado. 3) Orientar o usuário a procurar a opção de emissão no menu de ações da tela ou na lista de notas do Faturamento. 4) Se o botão continuar ausente com as permissões corretas, abrir um bug para a equipe de desenvolvimento, informando a versão instalada, o perfil do usuário e os passos para reproduzir o problema.""
+}
+```"
+C024,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Exportação de arquivos (Folha de Pagamento)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O arquivo exportado pelo módulo Folha de Pagamento apresenta caracteres acentuados corrompidos ao ser aberto no sistema do contador. Provável causa: divergência de codificação entre a exportação (possivelmente UTF-8 sem BOM) e a leitura no software do contador (possivelmente ANSI/Windows-1252 ou ISO-8859-1). O problema afeta a integridade dos dados de nomes e descrições, mas não parece bloquear a operação completa."",
+  ""proximo_passo"": ""1) Verificar a codificação configurada na rotina de exportação da Folha de Pagamento e comparar com a codificação esperada pelo sistema do contador. 2) Solicitar ao cliente um arquivo exportado de exemplo e o nome/versão do sistema do contador para reproduzir o erro. 3) Testar a exportação em UTF-8 com BOM e, se necessário, em Windows-1252, validando a abertura no sistema do contador. 4) Como solução provisória, orientar o contador a importar o arquivo especificando manualmente a codificação UTF-8 durante a abertura. 5) Após a correção, registrar o caso e incluir testes de acentuação na exportação.""
+}
+```"
+C025,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária"",
+  ""severidade"": ""alta"",
+  ""resumo"": ""A integração entre o módulo Faturamento e o banco não está recebendo os arquivos de retorno desde ontem, o que deixa os pagamentos pendentes e pode afetar a conciliação financeira e o fluxo de caixa."",
+  ""proximo_passo"": ""Verificar os logs da integração e o status do serviço de transferência de arquivos (SFTP/API) com o banco, confirmar se os arquivos de retorno foram gerados e disponibilizados pelo banco, validar credenciais, certificados e agendamentos do job de importação, e reprocessar os arquivos pendentes após a correção.""
+}
+```"
+C026,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Desempenho"",
+  ""severidade"": ""alta"",
+  ""resumo"": ""A listagem do módulo Financeiro está demorando mais de 2 minutos para abrir desde a semana passada. A lentidão é recente, o que sugere uma mudança de código, configuração, dados ou infraestrutura ocorrida nesse período."",
+  ""proximo_passo"": ""Verificar o que mudou desde a semana passada (deploys, migrações de banco, atualizações de configuração e crescimento do volume de registros financeiros). Em seguida, analisar os logs e as consultas executadas ao abrir a listagem, checando planos de execução, índices ausentes e paginação. Confirmar com o usuário se o problema afeta todos os usuários ou apenas alguns, e se ocorre com todos os filtros ou só sem filtros.""
+}
+```"
+C027,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Cálculo/Arredondamento (Folha de Pagamento)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O total exibido na tela do módulo Folha de Pagamento diverge do total do relatório impresso em alguns centavos. Divergências dessa natureza costumam ter origem em arredondamento: os valores podem ser arredondados em etapas diferentes (por funcionário versus no total), truncados em vez de arredondados, ou formatados com precisão distinta entre a tela e o relatório. Como envolve valores financeiros de folha, o problema pode se repetir em todas as competências e precisa ser corrigido para manter a confiabilidade dos relatórios."",
+  ""proximo_passo"": ""1) Identificar um caso reproduzível: escolher uma competência e um tipo de relatório, anotar o total da tela e o total impresso. 2) Comparar, por funcionário, os valores de proventos, descontos e líquido entre a tela e o relatório para localizar em qual rubrica ou linha surge a diferença. 3) Verificar a ordem de arredondamento e a função usada (arredondar versus truncar, ponto flutuante versus decimal) nos dois fluxos, e confirmar se ambos usam a mesma rotina de cálculo. 4) Corrigir para usar tipo decimal com arredondamento único e consistente, e validar com a mesma competência antes e depois da correção. 5) Se houver impacto em folhas já fechadas, avaliar com o time financeiro antes de reprocessar.""
+}
+```"
+C028,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Exportação / Codificação de caracteres"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O arquivo exportado pelo módulo Relatórios apresenta caracteres acentuados corrompidos (mojibake) ao ser aberto no sistema do contador. Provavelmente a codificação do arquivo gerado (por exemplo, UTF-8) não corresponde à codificação esperada pelo sistema de destino (por exemplo, Windows-1252 ou ISO-8859-1), ou falta o BOM para o programa identificar o encoding. Os dados numéricos e textuais podem estar íntegros, mas a apresentação fica incorreta e pode atrapalhar a conferência e a entrega de informações ao contador."",
+  ""proximo_passo"": ""1) Reproduzir o problema e identificar o formato exportado (CSV, TXT, XML, etc.) e sua codificação real, verificando os bytes do arquivo gerado. 2) Confirmar com o contador (ou na documentação do sistema dele) qual codificação e separadores ele espera. 3) Ajustar o módulo Relatórios para exportar com a codificação correta (ex.: UTF-8 com BOM ou Windows-1252) e garantir que o cabeçalho e o conteúdo usem a mesma codificação. 4) Testar com acentos em nomes de clientes, fornecedores e descrições, abrindo o arquivo no sistema do contador. 5) Avaliar se outros formatos de exportação do ERP têm o mesmo problema e informar o cliente sobre a correção.""
+}
+```"
+C029,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Erro de validação no módulo Compras"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Ao fechar pedidos no módulo Compras, o sistema exibe 'valor inválido' e não salva o pedido. O problema afeta todos os pedidos desde ontem, o que indica possível regressão introduzida por alteração recente (deploy, atualização de configuração ou mudança de cadastro/dados), e não um caso isolado."",
+  ""proximo_passo"": ""1) Verificar as alterações feitas no sistema desde ontem (deploys, atualizações, mudanças de configuração ou de cadastros como moedas, impostos, tabelas de preço e fornecedores). 2) Reproduzir o erro com um pedido de teste e identificar qual campo de valor está sendo rejeitado (total, unitário, desconto, frete ou impostos). 3) Consultar os logs de validação e de backend no momento da falha para ver a regra e o valor que geraram o erro. 4) Se a causa for uma alteração recente, avaliar rollback ou correção emergencial. 5) Informar o usuário sobre a investigação e, enquanto não houver correção, orientar um possível contorno, como lançar os pedidos por outro canal, se houver.""
+}
+```"
+C030,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Desempenho"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""A listagem do módulo Folha de Pagamento está levando mais de 2 minutos para abrir desde a semana passada, indicando uma degradação de desempenho recente e possivelmente relacionada a alguma mudança ocorrida nesse período (atualização, aumento de volume de dados, alteração de índices ou de configuração)."",
+  ""proximo_passo"": ""Verificar com a equipe de TI/desenvolvimento se houve alguma atualização, deploy ou mudança de infraestrutura na semana passada; analisar o volume de registros da tabela de folha e a consulta executada pela listagem (planos de execução, índices e possíveis consultas N+1); e confirmar se o problema afeta todos os usuários ou apenas alguns, coletando o horário e o perfil de acesso de quem reportou.""
+}
+```"
+C031,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Perda de dados / Lançamento excluído"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""O usuário relata que um lançamento feito no dia anterior foi apagado pelo sistema. Ele afirma que o chamado não foi resolvido e demonstra forte insatisfação com o atendimento anterior."",
+  ""proximo_passo"": ""Verificar em logs de auditoria e backups se o lançamento existe ou pode ser restaurado, identificar a origem da exclusão (usuário, processo ou falha do sistema) e retornar ao usuário com um prazo e uma resposta objetiva. Caso haja um chamado anterior sem solução, vincular os dois e escalar para o responsável técnico.""
+}
+```"
+C032,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer localizar o histórico de alterações (log de auditoria) de um registro no módulo Folha de Pagamento. Trata-se de uma dúvida de navegação, sem indicação de erro ou impacto operacional."",
+  ""proximo_passo"": ""Orientar o usuário a abrir o registro na Folha de Pagamento e procurar, na própria tela, opções como 'Histórico', 'Auditoria', 'Log de alterações' ou um ícone de relógio/histórico. Se a opção não existir ou não estiver visível, verificar se o perfil do usuário tem permissão de consulta à auditoria e, caso contrário, encaminhar o chamado à equipe responsável pelo módulo para indicar o caminho correto ou liberar o acesso.""
+}
+```"
+C033,v1.txt,haiku,"{""categoria"": ""Desempenho / Travamento de módulo"", ""severidade"": ""Alta"", ""resumo"": ""O módulo Compras trava diariamente entre 10h e 11h, durante o processamento do fechamento. O problema já causou perda de digitação em duas ocasiões, indicando impacto direto na operação e risco de perda de dados."", ""proximo_passo"": ""Coletar logs do módulo Compras e do processo de fechamento no período 10h–11h (incluindo consumo de CPU, memória, locks no banco e erros), verificar se o job de fechamento é agendado nesse horário e se concorre com outros processos ou backups, e reproduzir o fechamento em ambiente de homologação. Como medida paliativa, orientar os usuários a salvar digitações com frequência e evitar operações de compra nesse intervalo até a causa ser identificada.""}"
+C034,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e Autenticação"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O usuário não consegue fazer login no sistema, mesmo informando a senha que afirma ser a correta. A causa pode ser senha incorreta, conta bloqueada, usuário inativo ou problema no processo de autenticação. O chamado também contém a senha em texto simples, o que representa risco de segurança."",
+  ""proximo_passo"": ""1) Verificar no cadastro se o usuário está ativo, não bloqueado e com a senha ainda válida (ou se expirou). 2) Checar os logs de autenticação para identificar o motivo exato da falha. 3) Caso necessário, redefinir a senha pelo fluxo de recuperação ou pelo administrador. 4) Orientar o usuário a não enviar senhas em chamados, por e-mail ou em canais de suporte e a trocar a senha informada, pois ela foi exposta no texto do chamado. 5) Retornar ao usuário com o resultado e a nova senha provisória por canal seguro.""
+}
+```"
+C035,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e permissões"",
+  ""severidade"": ""média"",
+  ""resumo"": ""Usuário recém-contratado não consegue acessar o módulo Estoque e recebe a mensagem 'sem permissão'. A solicitação é liberar o perfil de operador para esse usuário."",
+  ""proximo_passo"": ""Localizar o cadastro do usuário, confirmar com o gestor responsável que o perfil de operador é o adequado e atribuir esse perfil ao módulo Estoque. Em seguida, pedir ao usuário que saia e entre novamente no sistema e confirmar o acesso. Se a permissão ainda não funcionar, verificar se o cadastro está ativo e se o perfil foi salvo corretamente.""
+}
+```"
+C036,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Solicitação de melhoria (nova funcionalidade)"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita a inclusão de uma opção de exportação para PDF no módulo Financeiro. Trata-se de um pedido de nova funcionalidade, sem indicação de erro, bloqueio ou impacto em operações críticas."",
+  ""proximo_passo"": ""Encaminhar o chamado para a equipe de produto/desenvolvimento para análise de viabilidade e priorização. Confirmar com o usuário quais telas ou relatórios do Financeiro precisam de exportação (ex.: contas a pagar/receber, fluxo de caixa, balancetes) e se há requisitos de layout ou campos específicos no PDF.""
+}
+```"
+C037,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber onde consultar o histórico de alterações de um registro no módulo Faturamento do ERP."",
+  ""proximo_passo"": ""Orientar o usuário a abrir o registro no módulo Faturamento e procurar as abas ou botões 'Histórico', 'Auditoria' ou 'Log de alterações'. Se essa opção não aparecer, verificar com o administrador do sistema se o usuário tem permissão de auditoria para o módulo. Caso o ERP não ofereça essa funcionalidade na tela do registro, consultar o relatório de auditoria geral, se existir.""
+}
+```"
+C038,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber onde consultar o histórico de alterações de um registro no módulo Relatórios. Não é um erro nem indisponibilidade do sistema."",
+  ""proximo_passo"": ""Orientar o usuário a abrir o registro no módulo Relatórios e procurar uma aba, botão ou ícone como 'Histórico', 'Auditoria' ou 'Log de alterações'. Se a opção não aparecer, verificar com o administrador do sistema se o perfil do usuário tem permissão de auditoria, pois o acesso ao histórico pode ser restrito. Caso a funcionalidade não exista no módulo, registrar como solicitação de melhoria.""
+}
+```"
+C039,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária / Desempenho"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""A integração com o banco não envia remessas desde ontem, o que pode atrasar pagamentos a fornecedores e gerar impacto financeiro e contratual. Além disso, a tela de Compras está lenta, possivelmente relacionada ao mesmo incidente ou a um problema separado."",
+  ""proximo_passo"": ""Verificar imediatamente o status do serviço de integração bancária e seus logs de erro desde ontem (autenticação, certificado, conectividade com o banco, fila de remessas pendentes). Confirmar com o financeiro quais remessas estão retidas e se há vencimentos próximos. Em paralelo, checar a performance da tela de Compras (consultas lentas, volume de dados, bloqueios no banco) para verificar se a lentidão tem a mesma causa ou é independente.""
+}
+```"
+C040,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Folha de Pagamento (fechamento de pedido)"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""Desde ontem, todos os pedidos do módulo Folha de Pagamento falham ao ser fechados com a mensagem 'valor inválido', e nenhum é salvo. O problema afeta todos os usuários e pedidos, o que indica falha sistêmica (possivelmente uma alteração recente, de configuração ou de validação) e não um erro pontual nos dados."",
+  ""proximo_passo"": ""1) Verificar mudanças feitas desde ontem (deploy, atualização de versão, alteração de regras de validação, parâmetros ou cadastros de valores/tabelas usadas na folha). 2) Consultar os logs da aplicação e identificar qual campo/valor gera a validação 'valor inválido'. 3) Reproduzir o erro com um pedido simples e comparar com um pedido de dia anterior que funcionava. 4) Se não houver causa rápida, escalar para a equipe de desenvolvimento com o horário de início, o passo a passo de reprodução e os logs, e informar o usuário sobre o impacto no fechamento da folha.""
+}
+```"
+C041,v1.txt,haiku,"```json
+{
+  ""categoria"": ""indefinida"",
+  ""severidade"": ""média"",
+  ""resumo"": ""Usuário relata que um problema anterior voltou a ocorrer, mas o chamado não informa módulo, mensagem de erro, data de início, passos para reproduzir nem o número do chamado original. Severidade provisória, até que o impacto seja conhecido."",
+  ""proximo_passo"": ""Solicitar ao usuário o módulo ou tela afetada, a mensagem de erro (com print, se possível), quando o problema começou, os passos para reproduzi-lo e o número do chamado anterior. Enquanto isso, buscar no histórico de chamados o caso resolvido que tenha sintomas semelhantes para comparar a solução aplicada.""
+}
+```"
+C042,v1.txt,haiku,"```json
+{
+  ""categoria"": ""erro_recorrente_nao_especificado"",
+  ""severidade"": ""media"",
+  ""resumo"": ""Usuário relata um erro recorrente no sistema ('Deu erro de novo'), sem informar módulo, tela, ação executada, mensagem de erro ou horário. O chamado é insuficiente para diagnóstico."",
+  ""proximo_passo"": ""Solicitar ao usuário: (1) a mensagem de erro exata ou um print da tela; (2) o módulo ou tela onde ocorreu; (3) a ação que estava executando quando o erro apareceu; (4) data e horário da ocorrência; e (5) se o erro já aconteceu antes e em qual situação. Enquanto isso, verificar nos logs do sistema erros recentes associados à conta do usuário para identificar padrões de recorrência.""
+}
+```"
+C043,v1.txt,haiku,"{
+  ""categoria"": ""Melhoria / Nova funcionalidade"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""Solicitação de inclusão de opção para exportar documentos do módulo Faturamento para o formato PDF."",
+  ""proximo_passo"": ""Encaminhar para a equipe de produto/desenvolvimento para avaliação de viabilidade e priorização; confirmar com o solicitante quais documentos do Faturamento (ex.: notas fiscais, faturas, relatórios) devem ter exportação em PDF e se há layout ou campos específicos esperados.""
+}"
+C044,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Faturamento / Fiscal - Cálculo de imposto em notas de devolução"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Duas falhas relacionadas à emissão de notas de devolução: (1) o módulo de Faturamento calcula o imposto de forma incorreta nas notas de devolução, o que gera risco de inconsistência fiscal (apuração de impostos, obrigações acessórias e possível divergência com a SEFAZ/fisco); (2) o PDF da nota sai com a logo cortada, afetando a apresentação do documento fiscal/comercial. A primeira falha tem impacto fiscal e financeiro direto e deve ser priorizada."",
+  ""proximo_passo"": ""1) Isolar o problema: comparar o cálculo de imposto de uma nota de devolução com o de uma nota de venda equivalente, identificando se a inversão de sinal, a alíquota, a base de cálculo ou o CFOP de devolução está sendo tratado incorretamente. 2) Verificar as notas já emitidas com erro e avaliar necessidade de cancelamento/carta de correção ou retificação junto ao contador/área fiscal, sem reemitir nada até validação. 3) Para o PDF, verificar o template de impressão da nota (dimensões/margens da área da logo e o caminho/resolução da imagem) e testar a geração em ambiente de homologação. 4) Abrir tickets separados para as duas falhas, vinculando a falha fiscal como prioridade.""
+}
+```"
+C045,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e Permissões"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""Usuário recém-contratado não consegue acessar o módulo Compras e recebe a mensagem 'sem permissão'. A solicitação é liberar o perfil de operador para esse usuário."",
+  ""proximo_passo"": ""Confirmar a aprovação do gestor para o perfil de operador do módulo Compras. Em seguida, localizar o cadastro do usuário no ERP, atribuir o perfil de operador ao módulo Compras e pedir que o usuário saia e entre novamente no sistema. Se o acesso continuar bloqueado, verificar se o perfil está ativo e se a unidade ou centro de custo do usuário está habilitado para o módulo.""
+}
+```"
+C046,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Solicitação de funcionalidade"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita a inclusão de exportação para PDF no módulo de Estoque. Não se trata de erro ou falha do sistema. O tom da mensagem é crítico, mas o pedido é objetivo."",
+  ""proximo_passo"": ""Registrar a solicitação no backlog de melhorias do módulo de Estoque, verificar se existe funcionalidade de exportação similar (ex.: Excel/CSV) para orientar a especificação, e responder ao usuário agradecendo o feedback e informando que o pedido foi encaminhado para avaliação do time de produto, sem prazo definido.""
+}
+```"
+C047,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e autenticação (conta bloqueada)"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Usuário foi bloqueado após três tentativas de login incorretas e precisa concluir o fechamento do Faturamento hoje. O e-mail de desbloqueio automático não foi recebido."",
+  ""proximo_passo"": ""1) Verificar as pastas de spam e lixo eletrônico e confirmar se o e-mail cadastrado na conta está correto. 2) Abrir atendimento prioritário com a equipe de administração de acesso para desbloqueio manual, informando o prazo do fechamento de hoje. 3) Enquanto isso, verificar se há outro usuário com permissão de Faturamento que possa concluir o fechamento como contingência. 4) Após o desbloqueio, orientar o usuário a redefinir a senha pelo fluxo de recuperação e confirmar que o acesso ao módulo de Faturamento foi restabelecido.""
+}
+```"
+C048,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Divergência entre solicitação e resultado"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O usuário relata que o resultado obtido no sistema está diferente do que foi solicitado. O chamado não informa o módulo, a ação executada, o resultado esperado nem o resultado recebido, por isso não é possível identificar a causa."",
+  ""proximo_passo"": ""Entrar em contato com o usuário para coletar: (1) o módulo ou tela utilizada; (2) o que foi solicitado, com os parâmetros ou dados informados; (3) o que o sistema apresentou ou gerou; (4) captura de tela e, se possível, a data e hora da ocorrência. Com essas informações, reproduzir o cenário e verificar se se trata de erro de uso, de configuração ou de defeito no sistema.""
+}
+```"
+C049,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Relatórios (divergência de cálculo/arredondamento)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O total exibido na tela do módulo Relatórios não confere com o total do relatório impresso, com diferença de alguns centavos. A divergência em valores financeiros pode indicar tratamento inconsistente de arredondamento ou de precisão decimal entre as duas saídas, ou ainda fontes de dados diferentes para cada uma."",
+  ""proximo_passo"": ""1) Reproduzir o problema com um conjunto de dados específico, anotando o total na tela e no relatório impresso. 2) Comparar a lógica de cálculo do total na tela com a do gerador de relatório, verificando se ambas arredondam por item ou apenas no total final e se usam o mesmo tipo de dado (ex.: float vs. decimal). 3) Verificar se a tela e o relatório consultam a mesma fonte e o mesmo período/filtros. 4) Corrigir para que ambos usem a mesma regra de arredondamento, preferencialmente com tipo decimal e arredondamento apenas no resultado final. 5) Adicionar teste automatizado comparando os totais das duas saídas.""
+}
+```"
+C050,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Faturamento (divergência de arredondamento/cálculo de totais)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O total exibido na tela do módulo Faturamento não coincide com o total do relatório impresso, com diferença de alguns centavos. A divergência sugere que os dois itens usam lógicas diferentes para calcular ou arredondar o total, como arredondamento por item versus arredondamento no total, uso de fontes de dados distintas ou formatação de casas decimais diferente na impressão."",
+  ""proximo_passo"": ""Comparar um mesmo documento de faturamento entre a tela e o relatório impresso, item a item, para identificar em qual linha surge a diferença. Em seguida, verificar a rotina de cálculo do total na tela e a do relatório, conferindo o método de arredondamento (por item ou no total), a precisão decimal usada e se ambos leem o mesmo campo ou agregação. Por fim, reproduzir o caso com um documento de teste e corrigir para que ambos usem a mesma lógica de cálculo.""
+}
+```"
+C051,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida geral / Treinamento"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário pergunta se a empresa indica algum curso de Excel avançado. Não é um problema técnico nem um incidente do sistema."",
+  ""proximo_passo"": ""Encaminhar o chamado ao time responsável por treinamentos ou relacionamento com o cliente, que pode informar cursos recomendados ou parceiros. Responder ao usuário informando que o chamado foi direcionado e que a equipe retornará com as indicações.""
+}
+```"
+C052,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso / navegação"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário não consegue localizar o relatório de contas a pagar no sistema e demonstrou insatisfação com a dificuldade de navegação. Não há indicação de erro técnico ou falha no sistema."",
+  ""proximo_passo"": ""Orientar o usuário a acessar o relatório pelo módulo Financeiro, no menu de relatórios, ou pela função de busca do sistema, pesquisando por 'contas a pagar'. Caso o caminho não seja encontrado, confirmar com o administrador do ERP se o relatório está disponível para o perfil de acesso do usuário. Registrar também o feedback sobre a dificuldade de navegação para avaliação pela equipe responsável.""
+}
+```"
+C053,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e permissões"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""Usuário recém-contratado recebe a mensagem 'sem permissão' ao tentar acessar o módulo Financeiro. A solicitação é liberar o perfil de operador para esse usuário."",
+  ""proximo_passo"": ""Confirmar com o gestor do usuário ou o RH a aprovação para o perfil de operador do Financeiro. Em seguida, um administrador do ERP deve associar o perfil 'Operador' ao usuário no módulo de controle de acesso e pedir que ele saia e entre novamente no sistema. Se o acesso continuar negado, verificar se o perfil foi salvo e se o módulo Financeiro está habilitado para a empresa ou filial do usuário.""
+}
+```"
+C054,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida geral"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita ajuda com a declaração de imposto de renda, sem detalhar o problema específico (preenchimento, dúvida sobre deduções, erro no programa, envio ou retificação)."",
+  ""proximo_passo"": ""Entrar em contato com o usuário para pedir detalhes: qual etapa da declaração apresenta dificuldade, se há mensagem de erro e qual o exercício (ano-calendário) envolvido. Enquanto isso, direcionar o chamado para a equipe fiscal/contábil responsável, caso o suporte técnico não cubra orientações tributárias.""
+}
+```"
+C055,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e permissões"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O usuário não consegue abrir o módulo de Compras com a própria conta, enquanto o colega acessa o mesmo módulo normalmente. O problema parece estar restrito ao perfil ou às permissões da conta do usuário, e não ao módulo em si."",
+  ""proximo_passo"": ""Verificar no cadastro do usuário se o perfil de acesso inclui permissões para o módulo de Compras, comparando com as permissões do colega. Confirmar também se a conta está ativa e sem bloqueios. Se as permissões estiverem corretas, solicitar ao usuário a mensagem de erro exibida e o horário da tentativa para análise dos logs.""
+}
+```"
+C056,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária / Módulo Estoque"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""A integração do módulo Estoque com o banco não envia os arquivos de retorno desde ontem, deixando os pagamentos pendentes. Há impacto financeiro direto e possível atraso na conciliação bancária."",
+  ""proximo_passo"": ""Verificar os logs da integração desde ontem para identificar a falha (conexão, credenciais, certificado, agendamento do job ou erro de geração do arquivo). Confirmar se o problema é só no envio ou também na geração do arquivo de retorno. Após a correção, reenviar os arquivos pendentes e validar com o banco que os pagamentos foram processados. Informar o financeiro sobre os pagamentos em atraso.""
+}
+```"
+C057,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Incidente - Regressão pós-atualização (módulo Estoque)"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""Após a atualização realizada na manhã de hoje, o módulo Estoque ficou indisponível para toda a empresa. Nenhum usuário consegue realizar lançamentos, afetando cerca de 40 pessoas e interrompendo a operação."",
+  ""proximo_passo"": ""1) Confirmar com a equipe de TI e o responsável pelo ERP a versão implantada e o horário exato da atualização. 2) Verificar logs de erro do módulo Estoque e o status dos serviços relacionados. 3) Avaliar com o time de desenvolvimento a reversão para a versão anterior ou a aplicação de hotfix, conforme o impacto e o procedimento de rollback. 4) Informar os usuários afetados e a gestão sobre o incidente e a previsão de normalização. 5) Após a correção, validar lançamentos de estoque em ambiente de teste e produção e abrir uma análise de causa raiz para evitar recorrência.""
+}
+```"
+C058,v1.txt,haiku,"{""categoria"": ""Acesso e Permissões"", ""severidade"": ""Média"", ""resumo"": ""Usuário recém-contratado não consegue acessar o módulo Faturamento e recebe a mensagem 'sem permissão'. Solicitação: liberar o perfil de operador para o usuário."", ""proximo_passo"": ""Verificar o cadastro do usuário no ERP e confirmar o cargo/setor e a aprovação do gestor responsável. Em seguida, atribuir o perfil 'Operador' ao módulo Faturamento, pedir ao usuário que faça logout/login (ou limpe o cache de sessão) e confirmar o acesso. Caso o perfil Operador não tenha permissão de Faturamento no ERP, escalar para o administrador do sistema antes de qualquer alteração.""}"
+C059,v1.txt,haiku,"{""categoria"": ""Melhoria de funcionalidade"", ""severidade"": ""Baixa"", ""resumo"": ""Solicitação de um filtro por período na tela do módulo Estoque. Atualmente, o usuário precisa exportar os dados e filtrá-los no Excel, o que gera trabalho manual repetitivo."", ""proximo_passo"": ""Encaminhar para o time de produto/desenvolvimento para avaliação como melhoria no backlog, verificando a viabilidade de incluir seleção de data inicial e final na tela de Estoque e, se possível, mantê-la junto à exportação, para que o usuário exporte apenas o período desejado. Informar ao usuário que o chamado foi registrado e que há uma solução de contorno (filtrar no Excel) enquanto a melhoria não é implementada.""}"
+C060,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Falha de sistema / Módulo Folha de Pagamento"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""Após a atualização realizada hoje cedo, o módulo Folha de Pagamento parou de funcionar para toda a empresa. Nenhum usuário consegue realizar lançamentos, afetando cerca de 40 usuários e interrompendo um processo de negócio essencial."",
+  ""proximo_passo"": ""Acionar imediatamente a equipe responsável pelo deploy e avaliar a reversão (rollback) da atualização de hoje para restaurar o serviço. Em paralelo, analisar os logs do módulo Folha de Pagamento desde a atualização para identificar a causa, e comunicar a indisponibilidade aos usuários e à gestão afetada. Verificar também se há prazos de folha ou obrigações trabalhistas em risco.""
+}
+```"
+C061,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Interface do usuário (layout/responsividade)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""No módulo Financeiro, o botão 'Cancelar' fica cortado quando a janela é redimensionada para um tamanho pequeno. O problema é visual e afeta a usabilidade, mas não compromete a funcionalidade do botão quando a janela está em tamanho normal."",
+  ""proximo_passo"": ""Reproduzir o problema em diferentes resoluções e tamanhos de janela, identificar o contêiner ou a barra de botões afetada (possivelmente com largura fixa ou sem quebra/rolagem) e ajustar o layout para que os botões se reorganizem ou tenham rolagem em telas pequenas. Depois, validar a correção em diferentes tamanhos de janela.""
+}
+```"
+C062,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária"",
+  ""severidade"": ""alta"",
+  ""resumo"": ""A integração do módulo Relatórios com o banco não está recebendo os arquivos de retorno desde ontem, deixando pagamentos pendentes. Há impacto financeiro e risco de atraso em vencimentos."",
+  ""proximo_passo"": ""Verificar os logs da integração e o status da conexão com o banco (credenciais, certificados, endpoint e agendamento do job de importação). Confirmar com o banco se os arquivos de retorno foram gerados e disponibilizados desde ontem. Se a causa não for identificada rapidamente, reprocessar manualmente os arquivos pendentes e informar o financeiro sobre os pagamentos em aberto.""
+}
+```"
+C063,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Defeito - Exportação de dados (codificação de caracteres)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O arquivo exportado pelo módulo Compras apresenta caracteres acentuados corrompidos (mojibake) ao ser aberto no sistema do contador. O problema provavelmente está em divergência de codificação entre a exportação (por exemplo, UTF-8 sem BOM) e a leitura no sistema de destino (por exemplo, Windows-1252 ou ISO-8859-1). Os dados não parecem perdidos, mas a informação fica ilegível para o contador, o que pode atrasar a escrituração."",
+  ""proximo_passo"": ""1) Reproduzir a exportação e verificar a codificação real do arquivo gerado (por exemplo, com um editor hexadecimal ou com 'file' no Linux/Git Bash). 2) Confirmar qual codificação e separador o sistema do contador espera. 3) Ajustar o módulo Compras para exportar na codificação esperada (ou em UTF-8 com BOM, se o destino aceitar), tratando caracteres não representáveis na codificação alvo. 4) Validar com um arquivo de teste contendo acentos (ç, ã, é, ô etc.). 5) Como solução de contorno imediata, orientar o contador a importar o arquivo selecionando explicitamente a codificação UTF-8 ou a codificação que o sistema dele usa. 6) Verificar se outros módulos exportam arquivos com o mesmo problema.""
+}
+```"
+C064,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Folha de Pagamento"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""O funcionário Carlos Eduardo Pinto (CPF ***.***.321-00) está sem salário calculado na Folha de Pagamento, o que impede o fechamento da folha e o pagamento do colaborador."",
+  ""proximo_passo"": ""Verificar o cadastro do funcionário (situação do contrato, data de admissão, salário base, lotação e status como ativo, afastado ou desligado) e conferir se ele está incluído no período de cálculo da folha. Em seguida, recalcular a folha para o colaborador e validar se as rubricas e os eventos foram gerados. Se o problema persistir, registrar a ocorrência para a equipe de desenvolvimento, informando o período e o log de cálculo.""
+}
+```"
+C065,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Solicitação de melhoria (nova funcionalidade)"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita a inclusão de uma opção para exportar dados para PDF no módulo Estoque. Trata-se de uma nova funcionalidade, sem indício de erro, falha ou impacto na operação atual."",
+  ""proximo_passo"": ""Encaminhar para a fila de backlog de melhorias do módulo Estoque para avaliação do time de produto. Confirmar com o usuário quais relatórios ou telas precisam de exportação (por exemplo, lista de produtos, movimentações ou saldo de estoque) e se há requisitos de layout ou filtros aplicados à exportação.""
+}
+```"
+C066,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso / Bloqueio de conta"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Usuário foi bloqueado no ERP após três tentativas de login incorretas. O desbloqueio automático não foi enviado por e-mail. O usuário precisa acessar o módulo Compras ainda hoje para concluir o fechamento."",
+  ""proximo_passo"": ""1) Pedir ao usuário que verifique as pastas de spam e lixo eletrônico do e-mail cadastrado. 2) Não fazer novas tentativas de login, para evitar prolongar o bloqueio. 3) Encaminhar o chamado ao administrador do ERP ou à equipe de segurança para desbloqueio manual, informando o prazo de hoje e a necessidade de acesso ao módulo Compras. 4) Após o desbloqueio, orientar o usuário a redefinir a senha caso tenha esquecido as credenciais e a verificar se o e-mail de desbloqueio está configurado corretamente no sistema.""
+}
+```"
+C067,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Relatórios / Estoque"",
+  ""severidade"": ""alta"",
+  ""resumo"": ""O relatório de estoque foi gerado vazio hoje, mas ontem saiu com dados. Não há informação suficiente no chamado para identificar a causa. Possíveis origens: alteração de filtros ou parâmetros do relatório (período, depósito, empresa), mudança de permissões do usuário, alteração em cadastros de produtos ou locais de estoque, atualização do sistema, falha em integração ou sincronização de dados, ou problema na geração do relatório."",
+  ""proximo_passo"": ""1) Confirmar com o usuário os parâmetros usados no relatório (período, depósito/filial, filtros de produto e status) e se o usuário que gerou o relatório hoje é o mesmo de ontem. 2) Verificar no sistema se há lançamentos de estoque nas datas esperadas, comparando com a data de ontem. 3) Consultar o log de alterações e a lista de deploys, atualizações ou mudanças de configuração ocorridas entre ontem e hoje. 4) Testar o mesmo relatório com parâmetros de ontem e com um usuário com perfil completo, para isolar se o problema é de dados, permissão ou de código. 5) Se a causa não aparecer, escalar para o time de desenvolvimento com os parâmetros usados e os prints do resultado.""
+}
+```"
+C068,v1.txt,haiku,"{
+  ""categoria"": ""Cálculo / Arredondamento - Módulo Compras"",
+  ""severidade"": ""média"",
+  ""resumo"": ""No módulo Compras, o total exibido na tela diverge do total do relatório impresso por alguns centavos. Indício de inconsistência de arredondamento ou de forma de cálculo entre a tela e o relatório (por exemplo, arredondamento por item versus arredondamento no total, ou uso de fontes de dados/precisão diferentes na geração do relatório). Não há impacto de bloqueio de operação, mas a divergência compromete a conferência contábil e fiscal."",
+  ""proximo_passo"": ""Comparar os itens do pedido/compra exibidos na tela com as linhas do relatório impresso para identificar qual item ou impostos/descontos gera a diferença; em seguida verificar a rotina de cálculo de totais (arredondamento e precisão decimal) usada pela tela e pelo gerador do relatório, garantindo que ambos utilizem a mesma regra. Solicitar ao usuário o número do pedido/compra afetado e uma captura ou cópia do relatório para reproduzir o caso.""
+}"
+C069,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Módulo Financeiro (validação de valor no fechamento de pedido)"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Desde ontem, ao fechar qualquer pedido no módulo Financeiro, o sistema exibe 'valor inválido' e não salva o pedido. O problema afeta todos os pedidos, o que indica falha sistêmica e não um dado específico. Há impacto direto na operação de faturamento e no fechamento de pedidos."",
+  ""proximo_passo"": ""1) Verificar alterações feitas desde ontem (deploy, atualização de versão, migração de banco ou mudança de configuração, como formato decimal, moeda ou locale). 2) Consultar os logs da aplicação e da API no momento do erro para identificar a validação que está rejeitando o valor. 3) Reproduzir com um pedido de valor simples (ex.: 100,00) e outro com centavos para isolar a causa. 4) Se a causa não for encontrada rapidamente, avaliar rollback da última alteração e comunicar os usuários sobre a indisponibilidade.""
+}
+```"
+C070,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber como alterar a ordem das colunas na listagem do módulo Folha de Pagamento. Trata-se de uma dúvida de configuração de interface, sem indício de erro no sistema."",
+  ""proximo_passo"": ""Orientar o usuário a alterar a ordem das colunas arrastando o cabeçalho da coluna para a posição desejada na listagem. Se a opção de arrastar não estiver disponível, verificar em Configurações ou Preferências do usuário, ou no ícone de personalização de colunas (geralmente no canto superior da tabela), onde costuma ser possível reordenar, mostrar ou ocultar campos. Caso nenhuma dessas opções exista, encaminhar o chamado ao time de produto para confirmar se o recurso está disponível na versão em uso.""
+}
+```"
+C071,v1.txt,haiku,"{""categoria"": ""Melhoria de funcionalidade (feature request)"", ""severidade"": ""Baixa"", ""resumo"": ""O usuário solicita a inclusão de um filtro por período na tela do módulo Financeiro. Atualmente, para filtrar os dados por período, ele precisa exportar para o Excel e filtrar lá, o que gera retrabalho."", ""proximo_passo"": ""Encaminhar para a equipe de produto/desenvolvimento para avaliação e priorização como melhoria. Confirmar com o usuário o formato desejado do filtro (datas de início e fim, períodos pré-definidos como mês/trimestre/ano) e se ele também precisa que o filtro seja aplicado à exportação. Enquanto isso, orientar o usuário sobre a solução paliativa disponível, se houver.""}"
+C072,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Interface do usuário (UI) / Layout responsivo"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""No módulo Estoque, o botão 'Cancelar' fica parcialmente cortado quando a janela é redimensionada para um tamanho pequeno. O problema é visual e não impede a operação, pois o botão continua existindo e pode ser usado ao restaurar o tamanho da janela."",
+  ""proximo_passo"": ""Reproduzir o problema em diferentes resoluções e tamanhos de janela para confirmar os limites em que o corte ocorre. Em seguida, verificar o layout do botão e dos contêineres ao redor (larguras mínimas, alinhamento e uso de flex/grid ou âncoras) e verificar se outros módulos usam o mesmo componente de botões. Por fim, ajustar o layout para o botão se manter visível, por exemplo com largura mínima da janela ou quebra de linha dos botões, e testar novamente.""
+}
+```"
+C073,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária - Falha de autenticação/API"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""A integração bancária está falhando. O chamado indica a possível causa na chave de API, mas não traz logs nem a mensagem de erro retornada pelo banco. A chave foi enviada em texto puro no chamado, o que expõe a credencial e exige substituição."",
+  ""proximo_passo"": ""1) Revogar ou rotacionar a chave de API informada e emitir uma nova pelo portal do banco, por ser uma credencial exposta. 2) Atualizar a nova chave no cadastro seguro de integrações do ERP, sem registrá-la no chamado. 3) Consultar os logs da integração para obter o código e a mensagem de erro (por exemplo, 401/403 indicam credencial inválida ou expirada). 4) Testar a conexão com a nova chave e confirmar a normalização dos processos bancários. 5) Orientar o usuário a não compartilhar credenciais em chamados e a usar o cofre de segredos do sistema.""
+}
+```"
+C074,v1.txt,haiku,"{""categoria"": ""Desempenho"", ""severidade"": ""Média"", ""resumo"": ""A listagem do módulo Faturamento está levando mais de 2 minutos para abrir desde a semana passada, indicando degradação de desempenho recente em uma funcionalidade operacional. Causa provável não identificada; pode envolver crescimento de volume de dados, consultas sem índice, alterações recentes no sistema ou problemas de infraestrutura."", ""proximo_passo"": ""Verificar com o usuário se o problema afeta todos os usuários ou apenas alguns, se houve alguma atualização ou mudança de configuração na semana passada, e o volume de registros do módulo Faturamento. Em seguida, analisar os logs e o tempo de execução da consulta de listagem, verificando índices e recursos do servidor/banco de dados.""}"
+C075,v1.txt,haiku,"```json
+{
+  ""categoria"": ""indefinida"",
+  ""severidade"": ""indefinida"",
+  ""resumo"": ""O usuário informou apenas que não consegue realizar uma ação, sem indicar qual funcionalidade, tela, operação ou mensagem de erro está envolvida. Não há informação suficiente para classificar o problema."",
+  ""proximo_passo"": ""Solicitar ao usuário que descreva o que estava tentando fazer, em qual módulo ou tela, a mensagem de erro exibida (se houver), e quando o problema começou. Informar também se o problema afeta apenas o usuário ou outros colegas, para definir a severidade.""
+}
+```"
+C076,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber onde consultar o histórico de alterações de um registro no módulo Compras do ERP."",
+  ""proximo_passo"": ""Orientar o usuário a abrir o registro no módulo Compras e procurar uma aba, botão ou opção como 'Histórico', 'Auditoria' ou 'Log de alterações', geralmente no menu de ações ou no canto superior da tela. Se a opção não aparecer, verificar se o perfil do usuário tem permissão de visualização de auditoria. Se mesmo assim não houver acesso, encaminhar o chamado à equipe responsável pelo ERP para confirmar se o recurso está habilitado.""
+}
+```"
+C077,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Suporte ao usuário - Configuração de e-mail"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário solicita ajuda para configurar sua conta de e-mail no Microsoft Outlook instalado no computador. Não há indicação de indisponibilidade do sistema nem de impacto em processos do ERP."",
+  ""proximo_passo"": ""Confirmar o tipo de conta (Microsoft 365/Exchange, Gmail, IMAP/POP ou outro) e a versão do Outlook. Em seguida, orientar a configuração pelo Assistente de Configuração de Conta do Outlook (Arquivo > Adicionar Conta) ou, se necessário, pelas configurações manuais de servidor de entrada e saída fornecidas pelo provedor de e-mail. Caso a configuração não seja concluída, encaminhar para o técnico responsável pela área de TI.""
+}
+```"
+C078,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Desempenho"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O fechamento da folha de pagamento levou mais tempo que o habitual hoje. A causa ainda não foi identificada; pode estar relacionada ao sistema (processamento, volume de dados, consultas) ou à infraestrutura de rede."",
+  ""proximo_passo"": ""Verificar os logs do processo de fechamento da folha para identificar em qual etapa houve atraso (cálculo, geração de relatórios, integrações). Em paralelo, testar a conectividade e a latência de rede a partir da máquina do usuário e de outro terminal, comparando com o horário habitual. Se o problema for recorrente, coletar tempos de execução de dias anteriores para comparação.""
+}
+```"
+C079,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Desempenho"",
+  ""severidade"": ""média"",
+  ""resumo"": ""O usuário relata lentidão excessiva ao abrir a listagem de Compras, com tempo de carregamento considerado muito alto. O chamado não informa tempo exato, abrangência nem se o problema é recorrente."",
+  ""proximo_passo"": ""Contatar o usuário para coletar detalhes: tempo aproximado de carregamento, se o problema ocorre para todos os usuários ou só para ele, horário, navegador/dispositivo, e se há filtros ou volume grande de registros. Em paralelo, verificar logs e métricas de desempenho da tela de Compras, incluindo consultas lentas, índices e uso de recursos do servidor.""
+}
+```"
+C080,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Exportação / Codificação de caracteres (Financeiro)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O arquivo exportado pelo módulo Financeiro apresenta acentos quebrados (ex.: 'ç', 'ã', 'é') ao ser aberto no sistema do contador. Provável causa: divergência de codificação entre a exportação (ex.: UTF-8 sem BOM) e a leitura do sistema de destino (ex.: Windows-1252/ANSI ou UTF-8 com BOM esperado). O problema afeta a integridade dos dados compartilhados com terceiros, mas não há indício de perda de dados no ERP."",
+  ""proximo_passo"": ""1) Solicitar ao usuário o formato exportado (CSV, TXT, XLSX, etc.) e um arquivo de exemplo com o trecho quebrado. 2) Verificar no código do módulo Financeiro a codificação usada na exportação e se há BOM. 3) Confirmar a codificação esperada pelo sistema do contador. 4) Como solução provisória, orientar a exportar novamente com a codificação compatível (ex.: UTF-8 com BOM ou Windows-1252) ou abrir o arquivo com importação explícita de codificação. 5) Corrigir a configuração padrão da exportação do módulo Financeiro e adicionar teste com caracteres acentuados.""
+}
+```"
+C081,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Autenticação / Erro técnico (HTTP 500 na tela de login)"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""Usuário relata que a tela de login do ERP retorna erro 500 e que este é o quinto chamado aberto sem resposta. A falha bloqueia o acesso ao sistema. Há indícios de reincidência e de falha no atendimento anterior."",
+  ""proximo_passo"": ""Escalar imediatamente para a equipe de sustentação/infraestrutura, com prioridade máxima. Verificar os logs do servidor e da aplicação no endpoint de autenticação para identificar a causa do erro 500 (ex.: exceção não tratada, falha de conexão com banco de dados ou serviço de autenticação, configuração ou deploy recente). Vincular este chamado aos quatro anteriores, responder ao usuário com pedido de desculpas pela demora, informar o número de protocolo e o prazo previsto de retorno, e manter o usuário atualizado até a resolução.""
+}
+```"
+C082,v1.txt,haiku,"{""categoria"": ""Melhoria de funcionalidade"", ""severidade"": ""Baixa"", ""resumo"": ""Solicitação de um filtro por período na tela do módulo Compras, para evitar a necessidade de exportar os dados e filtrá-los manualmente no Excel."", ""proximo_passo"": ""Encaminhar para a equipe de produto/desenvolvimento para avaliação como melhoria no backlog, validando com o usuário quais campos de data devem ser usados no filtro (ex.: data do pedido, data de entrega ou data de emissão da nota) e se o período precisa ser aplicado também à exportação.""}"
+C083,v1.txt,haiku,"{
+  ""categoria"": ""Bug / Instabilidade de sistema (Faturamento)"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""O módulo Faturamento apresenta travamento recorrente, diariamente entre 10h e 11h, coincidindo com o processamento do fechamento. O problema já causou perda de digitação em duas ocasiões, indicando risco de perda de dados e impacto direto na operação financeira."",
+  ""proximo_passo"": ""Escalar imediatamente para a equipe de desenvolvimento/infraestrutura. Coletar logs do processo de fechamento e do módulo Faturamento no intervalo 10h–11h, verificar jobs agendados, consumo de memória/CPU, locks no banco de dados e timeouts. Orientar os usuários a salvarem digitações com frequência e evitar digitar durante esse horário até a correção. Verificar se há rotina de recuperação para os dados perdidos.""
+}"
+C084,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e autenticação"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""Solicitação de redefinição de acesso para o usuário maria.silva@empresaexemplo.com. O token de recuperação informado expirou e não pode mais ser utilizado."",
+  ""proximo_passo"": ""Confirmar a identidade da usuária pelo canal de verificação habitual. Gerar um novo token de recuperação ou iniciar o fluxo de redefinição de senha pelo painel administrativo, com validade curta, e enviá-lo somente ao e-mail cadastrado da usuária. Não reutilizar nem reencaminhar o token expirado. Registrar a ação no chamado.""
+}
+```"
+C085,v1.txt,haiku,"{""categoria"": ""Desempenho"", ""severidade"": ""Alta"", ""resumo"": ""A listagem do módulo Compras está levando mais de 2 minutos para abrir desde a semana passada, indicando degradação de desempenho recente no módulo."", ""proximo_passo"": ""Verificar mudanças de código, configuração ou dados feitas na semana passada (deploys, migrações, volume de registros, índices de banco) e analisar a consulta da listagem de Compras (tempo de execução, paginação e filtros) para identificar a causa e aplicar a correção.""}"
+C086,v1.txt,haiku,"{
+  ""categoria"": ""Bug / Instabilidade de sistema"",
+  ""severidade"": ""Crítica"",
+  ""resumo"": ""O módulo Folha de Pagamento apresenta travamento recorrente diariamente entre 10h e 11h, coincidindo com o horário de processamento do fechamento. O problema já causou perda de digitação em duas ocasiões, indicando risco de perda de dados e impacto direto na operação de folha."",
+  ""proximo_passo"": ""Coletar logs do processo de fechamento e do módulo Folha de Pagamento referentes às janelas de 10h–11h, verificar uso de memória/CPU e possíveis bloqueios de banco de dados ou jobs concorrentes nesse horário, e confirmar com o usuário se há sessões de digitação ativas durante o fechamento. Enquanto a causa não for identificada, orientar os usuários a salvar digitações com frequência e evitar operar o módulo entre 10h e 11h.""
+}"
+C087,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Acesso e autenticação"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Usuário bloqueado no ERP após três tentativas de login incorretas. O e-mail de desbloqueio automático não foi recebido. O usuário precisa concluir o fechamento do módulo Financeiro ainda hoje, o que torna o bloqueio um impedimento operacional urgente."",
+  ""proximo_passo"": ""1) Orientar o usuário a verificar as pastas de spam e lixo eletrônico do e-mail cadastrado. 2) Encaminhar o chamado ao administrador do ERP ou à equipe de TI para desbloqueio manual da conta, com prioridade máxima por causa do prazo de hoje. 3) Confirmar a identidade do usuário pelo procedimento padrão de segurança antes do desbloqueio. 4) Após o desbloqueio, orientar a redefinição de senha caso as tentativas tenham sido causadas por senha esquecida. 5) Informar o usuário assim que o acesso for restabelecido e confirmar que ele consegue acessar o módulo Financeiro.""
+}
+```"
+C088,v1.txt,haiku,"{
+  ""categoria"": ""Desempenho"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""A listagem do módulo Relatórios está levando mais de 2 minutos para abrir desde a semana passada, indicando degradação de performance recente, possivelmente associada a alguma mudança, aumento de volume de dados ou problema de consulta/índice ocorrido nesse período."",
+  ""proximo_passo"": ""Verificar com a equipe técnica quais alterações (deploy, migração, atualização de banco ou crescimento de dados) ocorreram na semana passada; analisar a consulta e os logs de performance da listagem de Relatórios (tempo de execução, índices, volume de registros); e confirmar com o usuário se o problema afeta todos os usuários e relatórios ou apenas casos específicos, para direcionar a investigação.""
+}"
+C089,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Divergência de cálculo/arredondamento (Módulo Estoque)"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O total exibido na tela do módulo Estoque não confere com o total do relatório impresso, com diferença de alguns centavos. A divergência sugere que tela e relatório usam fontes de dados, filtros ou regras de arredondamento diferentes, como arredondar por item versus arredondar apenas no total."",
+  ""proximo_passo"": ""1) Solicitar ao usuário o período, filtros aplicados, depósito/produto envolvido e os valores exatos da tela e do relatório. 2) Reproduzir o caso em ambiente de teste. 3) Comparar a query/rotina de cálculo da tela com a do relatório, verificando arredondamento (por item ou no total), tipo numérico (ponto flutuante em vez de decimal) e possível diferença de filtro, como itens zerados ou em trânsito. 4) Após identificar a causa, corrigir para que ambos usem a mesma regra de cálculo e validar com os dados do chamado.""
+}
+```"
+C090,v1.txt,haiku,"{
+  ""categoria"": ""Melhoria de funcionalidade / Desempenho"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""Usuário relata lentidão na tela de Financeiro e solicita a inclusão de um filtro por centro de custo. São dois pedidos distintos: (1) investigação de problema de performance na tela e (2) nova funcionalidade de filtragem."",
+  ""proximo_passo"": ""Reproduzir a lentidão na tela de Financeiro (coletar tempo de carregamento, volume de registros e consultas envolvidas) para identificar a causa; em paralelo, avaliar a viabilidade de adicionar o filtro por centro de custo, verificando se o campo já existe nos lançamentos financeiros e se a consulta suporta o filtro. Confirmar com o usuário o navegador/ambiente, o período e o volume de dados em que a lentidão ocorre.""
+}"
+C091,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Exportação / Codificação de caracteres"",
+  ""severidade"": ""Média"",
+  ""resumo"": ""O arquivo exportado pelo módulo Estoque apresenta caracteres acentuados corrompidos (mojibake) ao ser aberto no sistema do contador. Provável causa: divergência de codificação entre a exportação (ex.: UTF-8) e o que o sistema do contador espera (ex.: Windows-1252/ISO-8859-1), ou ausência/presença indevida de BOM UTF-8. Não há indicação de perda de dados, mas o problema afeta a integração com um sistema externo e pode gerar retrabalho na contabilidade."",
+  ""proximo_passo"": ""1) Reproduzir: exportar um arquivo de teste com itens contendo acentos (ex.: 'Ação', 'Maçã', 'Órgão') e verificar a codificação real do arquivo com um editor hexadecimal ou com o comando `file`. 2) Confirmar com o contador qual codificação e separador (CSV/TXT/layout) o sistema dele importa corretamente e se ele aceita UTF-8 com BOM. 3) Ajustar o módulo Estoque para exportar na codificação esperada (ou oferecer opção de codificação na tela de exportação). 4) Como solução imediata, orientar o contador a importar o arquivo informando a codificação UTF-8 manualmente, se o sistema dele permitir. 5) Validar com o contador e registrar um teste automatizado de exportação com caracteres especiais.""
+}
+```"
+C092,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug - Interface (UI/Layout)"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""No módulo Relatórios, o botão 'Cancelar' fica cortado (parcialmente visível ou oculto) quando a janela é redimensionada para um tamanho pequeno. Trata-se de problema visual de responsividade, sem indicação de perda de dados ou bloqueio de funcionalidade."",
+  ""proximo_passo"": ""1) Reproduzir o problema em diferentes resoluções e tamanhos de janela e registrar a largura mínima em que o corte começa. 2) Verificar no código do módulo Relatórios o layout dos botões (flexbox/grid, larguras fixas, overflow e z-index do container). 3) Ajustar o layout para que os botões quebrem linha ou reduzam espaçamento, ou definir uma largura mínima para a janela/modal. 4) Testar novamente em tamanhos pequenos e grandes e validar que o botão 'Cancelar' continua clicável.""
+}
+```"
+C093,v1.txt,haiku,"{""categoria"": ""Melhoria / Nova funcionalidade"", ""severidade"": ""Baixa"", ""resumo"": ""Solicitação para incluir a opção de exportar relatórios/dados do módulo Compras para o formato PDF."", ""proximo_passo"": ""Encaminhar para a equipe de produto/desenvolvimento para avaliação de escopo (quais telas e relatórios devem exportar para PDF) e estimativa de esforço; confirmar com o solicitante quais documentos específicos de Compras precisam dessa exportação (ex.: pedidos de compra, cotações, relatórios).""}"
+C094,v1.txt,haiku,"{""categoria"": ""Incidente de produção - Módulo Compras"", ""severidade"": ""Crítica"", ""resumo"": ""Após a atualização realizada hoje cedo, o módulo Compras parou de funcionar para toda a empresa. Nenhum usuário consegue lançar registros, afetando cerca de 40 usuários e interrompendo a operação de compras."", ""proximo_passo"": ""Escalar imediatamente para a equipe de infraestrutura/desenvolvimento responsável pelo ERP e avaliar rollback da atualização de hoje para restaurar o serviço, enquanto se coleta logs de erro do módulo Compras e a lista de alterações da release para identificar a causa raiz.""}"
+C095,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Bug"",
+  ""severidade"": ""Alta"",
+  ""resumo"": ""Desde ontem, ao fechar pedidos no módulo Relatórios, o sistema exibe o erro 'valor inválido' e não salva nenhum pedido. O problema afeta todos os pedidos, o que bloqueia o fechamento de vendas."",
+  ""proximo_passo"": ""Verificar as alterações feitas no sistema desde ontem (deploy, atualização ou mudança de configuração) que afetem a validação de valores no fechamento de pedidos. Reproduzir o erro com um pedido de teste, identificar o campo que está gerando a validação inválida e comparar os dados do pedido com as regras de validação. Se a causa não for encontrada rapidamente, avaliar rollback da última mudança e comunicar os usuários afetados sobre o impacto.""
+}
+```"
+C096,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber como alterar a ordem das colunas na listagem do módulo Financeiro. Trata-se de uma dúvida sobre funcionalidade, não de erro ou falha do sistema."",
+  ""proximo_passo"": ""Orientar o usuário a tentar primeiro arrastar o cabeçalho da coluna para a posição desejada. Se não houver essa opção, verificar no menu da listagem (ícone de engrenagem, 'Colunas' ou 'Personalizar exibição') se é possível reordenar ou ocultar colunas. Caso a funcionalidade não exista, encaminhar como sugestão de melhoria para a equipe de produto e informar o usuário.""
+}
+```"
+C097,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Relatórios > Estoque"",
+  ""severidade"": ""média"",
+  ""resumo"": ""Dois pedidos sobre o relatório de estoque: (1) bug: vários itens aparecem com saldo negativo, o que prejudica a conferência; (2) melhoria: incluir uma coluna de fornecedor no relatório."",
+  ""proximo_passo"": ""Investigar a causa dos saldos negativos (movimentações de saída sem entrada correspondente, lançamentos fora de ordem ou falhas de sincronização) e obter a lista de itens afetados. Em paralelo, avaliar a viabilidade de incluir a coluna de fornecedor, verificando se o vínculo item-fornecedor já existe no cadastro. Retornar ao usuário com o diagnóstico e a estimativa para a melhoria.""
+}
+```"
+C098,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Integração bancária - Módulo Compras"",
+  ""severidade"": ""alta"",
+  ""resumo"": ""A integração do módulo Compras com o banco não recebe os arquivos de retorno desde ontem, deixando os pagamentos pendentes. Há impacto financeiro e risco de atraso com fornecedores."",
+  ""proximo_passo"": ""1) Verificar nos logs da integração o último arquivo de retorno processado e possíveis erros de conexão, autenticação, certificado ou agendamento do job. 2) Confirmar com o banco se os arquivos foram gerados e disponibilizados no canal de envio (SFTP/API). 3) Se a falha for confirmada, reprocessar os arquivos pendentes após a correção. 4) Informar o time financeiro sobre os pagamentos pendentes e escalar para o responsável de integrações caso não haja solução no prazo acordado.""
+}
+```"
+C099,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Dúvida de uso"",
+  ""severidade"": ""Baixa"",
+  ""resumo"": ""O usuário quer saber como alterar a ordem das colunas na listagem do módulo Estoque. Não se trata de erro ou falha do sistema."",
+  ""proximo_passo"": ""Orientar o usuário a verificar se a listagem permite personalizar colunas, por exemplo arrastando o cabeçalho da coluna para a nova posição ou pelo ícone de configuração de colunas (geralmente em forma de engrenagem ou três pontos) no canto da tabela. Se a opção não existir, consultar a documentação do módulo Estoque ou a equipe de produto para confirmar se o recurso está disponível na versão atual. Caso não esteja, registrar como sugestão de melhoria.""
+}
+```"
+C100,v1.txt,haiku,"```json
+{
+  ""categoria"": ""Faturamento - Consulta de clientes"",
+  ""severidade"": ""média"",
+  ""resumo"": ""Cliente com CPF 123.456.789-09 está cadastrado, mas não aparece na consulta do módulo Faturamento. Possível causa: filtro aplicado na consulta, status ou vínculo do cadastro (empresa/filial), ou falha de sincronização entre o cadastro e o Faturamento."",
+  ""proximo_passo"": ""Confirmar se o cadastro está ativo e vinculado à empresa/filial correta, e verificar os filtros aplicados na consulta do Faturamento (status, período, tipo de cliente). Em seguida, tentar localizar o cliente pelo CPF e pelo nome, e comparar com um cliente que aparece normalmente. Se o cadastro estiver correto, verificar se há erro de sincronização ou índice desatualizado e escalar para o time de desenvolvimento caso o problema persista.""
+}
+```"

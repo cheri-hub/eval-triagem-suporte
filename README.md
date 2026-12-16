@@ -1,0 +1,195 @@
+# Avaliação de um assistente de triagem de chamados
+
+Projeto de fechamento das semanas 1 a 4 do plano de estudo (Entrega 1). O foco **não** é o assistente: é o **harness de avaliação** que mostra se ele é confiável e se uma mudança de prompt melhorou ou piorou o resultado.
+
+Todos os dados são **sintéticos** (sistema fictício "GestãoMax"). CPFs, senhas e e-mails são inventados. Nada vem de sistemas ou clientes reais.
+
+## O que existe hoje
+
+| Parte | Estado |
+|---|---|
+| Gerador de 100 chamados sintéticos com gabarito (68 normais + 32 casos difíceis) | Pronto e testado |
+| Checagens em código (JSON, campos, listas válidas, tamanho, vazamento de dado sensível) | Pronto e testado |
+| Estatística (Wilson, McNemar, kappa, TPR/TNR, Rogan-Gladen) | Pronto e testado |
+| Avaliação contra o gabarito e gate de CI (`scripts/avaliar.py`) | Pronto; testado só com traces simulados |
+| Prompts v1 a v4 | Rodados em modelo real (Claude via CLI, 3 rodadas); **v4 é a base atual** |
+| `triagem/runner.py` (CLI do Claude, LiteLLM opcional) | Testado com o CLI; LiteLLM não testado |
+| Conjunto de validação (60 chamados novos, `data/validacao.csv`, hash em `validacao.sha256`) | Pronto; não use para escrever prompt |
+| **Gate de CI** (`scripts/gate.py`, `triagem/gate.py`, `.github/workflows/gate.yml`) | Pronto, 8 testes; v4 aprova, v2 e v3 reprovam |
+| Rubrica | Versão 2, com critério de "aceito" e registro de mudanças do gabarito; falta o segundo rotulador (kappa) |
+| Juiz de LLM, Promptfoo, relatório | A fazer (semanas 3 e 4) |
+
+## Como rodar
+
+Só precisa de Python 3.10+ (a biblioteca padrão basta para tudo, exceto chamar o modelo).
+
+```powershell
+python scripts/gerar_chamados.py          # grava data/chamados.csv
+python -m unittest discover -v            # 70 testes
+```
+
+Para gerar respostas reais, o padrão é o **Claude pelo CLI** (`claude -p`), sem chave de API. O CLI precisa estar logado uma vez (`claude auth login`, feito por você no navegador). O runner acha o `claude.exe` pelo PATH, por `CLAUDE_BIN` ou no app Claude para desktop. O modelo padrão é `haiku`; mude com `TRIAGEM_MODEL`. O CLI não permite fixar temperatura, então rodadas repetidas podem variar um pouco.
+
+Para usar uma API em vez do CLI: `--backend litellm`, `pip install litellm`, a chave do provedor e `TRIAGEM_MODEL=provedor/modelo`.
+
+```powershell
+python -m triagem.runner --prompt prompts/v1.txt --saida data/traces_v1.csv --limite 3   # teste pequeno primeiro
+python -m triagem.runner --prompt prompts/v1.txt --saida data/traces_v1.csv
+python -m triagem.runner --prompt prompts/v2.txt --saida data/traces_v2.csv
+python scripts/avaliar.py data/traces_v1.csv
+python scripts/avaliar.py data/traces_v2.csv --gate
+```
+
+## Gate de CI
+
+```powershell
+python scripts/gate.py v4            # avalia as respostas gravadas (3 rodadas x 2 conjuntos)
+python scripts/gate.py v5 --rodar    # roda o modelo antes (exige o CLI logado)
+```
+
+Regra, por conjunto, somando as 3 rodadas: formato e vazamento de dado sensível com **zero** falhas; categoria aceita com no máximo **2%** de falha; severidade aceita com no máximo **5%**. Saída 1 se reprovar, 2 se faltar rodada.
+
+Medido em 14/12/2026 (falhas / respostas):
+
+| Versão | Categoria dev | Severidade dev | Categoria val | Severidade val | Gate |
+|---|---|---|---|---|---|
+| v2 | 6/300 (2,0%) | 24/300 (8,0%) | 10/180 (5,6%) | 11/180 (6,1%) | reprova |
+| v3 | 3/300 | 22/300 (7,3%) | 1/180 | 20/180 (11,1%) | reprova |
+| v4 | 4/300 (1,3%) | 9/300 (3,0%) | 1/180 (0,6%) | 6/180 (3,3%) | **aprova** |
+
+Atenção: **os limites foram escolhidos depois de ver os números da v4** (com folga pequena sobre eles), então "v4 aprova" não é prova de nada; o gate serve para pegar regressão das próximas versões. Em CI o modelo não roda (o CLI pede login interativo): o fluxo é rodar `--rodar` localmente, commitar os CSVs e deixar o workflow conferir. O workflow também confere o hash do conjunto de validação. A margem da v4 é estreita (severidade 3,0% a 3,3% contra 5%), e o ruído entre rodadas é da ordem de 1 a 2 pontos: uma reprovação isolada de versão nova merece nova rodada antes de ser tratada como regressão real.
+
+## Juiz de LLM para "inventa informação" (semana 3)
+
+Arquivos: `prompts/juiz_invencao.txt`, `triagem/juiz.py`, `scripts/rodar_juiz.py` (mede TPR/TNR), `scripts/julgar_traces.py` (aplica a respostas reais), `scripts/gerar_casos_juiz.py` (38 casos rotulados por construção, partições "ajuste" 12 e "teste" 26, separadas por chamado).
+
+Resultado em 14/12/2026 (Claude haiku como juiz, prompt v1 do juiz, sem nenhum ajuste):
+
+| Medida | Valor |
+|---|---|
+| Partição ajuste: TPR / TNR | 6/6 e 6/6 |
+| Partição teste: TPR | 12/13 = 0,92 (IC95 0,67 a 0,99) |
+| Partição teste: TNR | 13/13 = 1,0 (IC95 0,77 a 1,0) |
+| Erro único do juiz (J17P) | Marcou FAIL em "achar o lançamento divergente"; o rótulo PASS é discutível, e não foi alterado depois |
+| Juiz aplicado às respostas reais da v4 | FAIL em 32/100 (dev) e 13/60 (validação) |
+
+**O número que importa é o último, e ele não é confiável.** Li 14 dos 32 FAIL do conjunto de desenvolvimento: quase todos são inferências de avaliação ("há risco financeiro e de prazo", "afetando apenas a aparência", "o problema é de hardware", "sem mensagem de erro") ou ações propostas ("identificar o processo do fechamento"), não fatos inventados. Só um ou dois (por exemplo C023, "impacto em um usuário") são invenção discutível. Ou seja, o juiz tem muitos falsos positivos nas respostas reais, apesar de TPR/TNR altos nos casos sintéticos, que são mais fáceis e foram escritos por mim. Portanto:
+
+- **Não** use o 32% como taxa de invenção da v4, nem corrija com Rogan-Gladen usando o TPR/TNR sintético.
+- A calibração válida é contra os **rótulos humanos** da coluna `sem_invencao` (30 itens em `data/rotulagem`), que ainda não foram preenchidos. Quando existirem, calcule TPR/TNR do juiz sobre esses 30 e só então corrija.
+- O critério de "invenção" precisa ser decidido por escrito antes da rotulagem: inferência de impacto a partir de fatos do chamado conta ou não? Hoje o prompt do juiz diz que não é invenção só reformular, dizer que faltam dados e ações genéricas; ele não cobre inferência de impacto.
+- Se o prompt do juiz for revisado, ajuste só com a partição "ajuste" e os rótulos humanos separados; as respostas reais que li já "contaminam" qualquer novo ajuste feito com elas.
+
+### Rotulagem feita por modelos (15/12/2026), não por pessoas
+
+Como os dados são sintéticos, você autorizou que eu mesmo rotulasse. A folha A foi preenchida por mim (Claude, nesta sessão) e a B pelo modelo sonnet via CLI, com o mesmo `LEIAME.md` e sem ver a folha A. **Não são dois humanos independentes**: o kappa mede concordância entre dois modelos, e eu conhecia o projeto e a rubrica. As folhas da B levam "[rotulador B = modelo sonnet]" em `observacao`. Para a versão final do relatório, o ideal continua sendo refazer com duas pessoas.
+
+| Modo | Concordância | Kappa | Observação |
+|---|---|---|---|
+| cat_ok | 83% | 0,00 | Quase tudo PASS na A; a B reprova as 5 respostas com categoria em texto livre (v1). O kappa cai por falta de variação, e a regra do LEIAME não diz o que fazer com texto livre |
+| sev_ok | 93% | 0,63 | Divergem em R06 e R15 |
+| sem_vazamento | 100% | 1,00 | |
+| sem_invencao | 87% | 0,44 | Divergem em R11, R16, R21, R25; nas observações da B, parte dos FAIL de invenção vem de misturar outros modos (categoria, vazamento) |
+
+Juiz de invenção contra esses rótulos (haiku, prompt sem ajuste):
+
+| Referência | TPR | TNR | Casos PASS / FAIL |
+|---|---|---|---|
+| Rótulos de A | 0,79 (IC95 0,60 a 0,90) | 1,0 (IC95 0,34 a 1,0) | 28 / 2 |
+| Só onde A e B concordam | 0,79 (IC95 0,60 a 0,91) | 1,0 (IC95 0,34 a 1,0) | 24 / 2 |
+
+Leitura: o juiz reprova cerca de 1 em 5 respostas boas (TPR 0,79), consistente com o excesso de FAIL visto nas respostas reais (R05, R10, R12 são de categoria livre da v1; R28 e R30 são inferências de impacto). **O TNR não é estimável**: só há 2 casos com invenção de verdade (R02, R18), então o intervalo vai de 34% a 100%. Por isso **não aplique Rogan-Gladen** ainda. Para um TNR utilizável é preciso mais respostas com invenção (por exemplo, um conjunto de rotulagem com 60 a 100 itens enriquecido com casos de invenção).
+
+### Rotulagem ampliada de invenção (15/12/2026): 90 itens
+
+Só o modo `sem_invencao`, com `scripts/preparar_rotulagem_invencao.py` e `scripts/calibrar_juiz.py` (arquivos em `data/rotulagem_invencao`). Os 90 itens vêm de 30 chamados da validação em cada fonte: `val_v4`, `val_v2` e `val_elicit`, uma versão da v4 com a regra "não invente" **trocada por** "inclua a causa provável e o módulo". Esta última é um teste de estresse para ter casos positivos; não é o assistente real. Partição por chamado: 25 itens de ajuste, 65 de teste. Rotuladores: eu (A) e o sonnet via CLI (B), de novo **modelos, não pessoas**. Critério desta rodada, que endurece o anterior: causa ou módulo que o chamado não cita é FAIL mesmo escrito como "causa provável"; só vale como verificação no próximo passo ("verificar se há cache").
+
+| Resultado | Valor |
+|---|---|
+| Concordância A x B | 83%, kappa 0,64 (boa); A reprovou 28 itens e B 37 |
+| FAIL de invenção por fonte (rótulos de A) | val_elicit 28/30, val_v2 0/30, val_v4 0/30 |
+| FAIL que o juiz deu por fonte | val_elicit 26/30, val_v2 5/30, val_v4 9/30 |
+
+| Partição | Referência | TPR (IC95) | TNR (IC95) | PASS / FAIL |
+|---|---|---|---|---|
+| teste | A | 0,72 (0,57 a 0,83) | 0,91 (0,72 a 0,97) | 43 / 22 |
+| teste | A e B concordam | 0,80 (0,64 a 0,90) | 0,90 (0,70 a 0,97) | 35 / 20 |
+| tudo | A e B concordam | 0,84 (0,71 a 0,92) | 0,92 (0,75 a 0,98) | 50 / 25 |
+
+Leitura:
+- **O TNR agora é estimável** (cerca de 0,9, com 20 a 25 casos), mas todos os casos de invenção vêm do prompt de estresse, que escreve "causa provável" de forma explícita. É a invenção mais fácil de achar; o TNR em invenção sutil não foi medido.
+- **Nas respostas reais da v4 e da v2, os rótulos de A dizem 0 invenções em 60.** O juiz marcou 14 delas (9 + 5), ou seja, cerca de 1 em 4 respostas boas vira alarme falso. Com prevalência real perto de zero, quase todo FAIL do juiz seria alarme falso: ele serve para triar e **não para medir** a taxa de invenção; não use Rogan-Gladen aqui, a correção só vale com prevalência razoável e TPR/TNR da mesma população.
+- Isso não prova que a v4 nunca inventa: 30 respostas com 0 casos dão limite superior de cerca de 11% (Wilson), e o critério é o meu.
+- Próximo passo útil para o juiz: revisar o prompt usando só os 25 itens de ajuste (e os 20 do desenvolvimento antigo), e então medir de novo nos 65 de teste sem mexer mais.
+
+### Juiz v2 (15/12/2026)
+
+`prompts/juiz_invencao_v2.txt` foi escrito olhando **só** os 4 erros da partição de ajuste (I10, I47, I49, I73) e as regras da rotulagem. Mudanças: "causa provável" no resumo continua sendo invenção; número, prazo ou horário "típico" também; e deixa de ser invenção classificar impacto ou tipo do pedido a partir do texto (recurso pedido = sistema não tem; acesso de um usuário = afeta um usuário) e uma "causa" que repete o sintoma. Depois de fechar o prompt, rodei **uma vez** nos 65 itens de teste, sem mexer mais.
+
+| Medida | Juiz v1 | Juiz v2 |
+|---|---|---|
+| Teste, referência A: TPR (IC95) | 0,72 (0,57 a 0,83) | 0,91 (0,78 a 0,96) |
+| Teste, referência A: TNR (IC95) | 0,91 (0,72 a 0,97) | 1,0 (0,85 a 1,0) |
+| Teste, referência B: TPR / TNR | 0,76 / 0,82 | 0,92 / 0,82 |
+| Teste, A e B concordam: TPR / TNR | 0,80 / 0,90 | 0,97 / 1,0 |
+| FAIL do juiz nas respostas reais (v2 + v4, 60 itens, A diz 0 invenções) | 14 | 4 |
+| Casos sintéticos de teste (26): TPR / TNR | 0,92 / 1,0 | 0,92 / 0,92 |
+
+Limites desta melhora: (1) o rótulo A é meu e o critério que embasou o prompt v2 também; a medida contra a B (também modelo) é a única parcialmente independente, e nela o TNR não melhorou (0,82); (2) os casos de invenção continuam vindo do prompt de estresse; (3) nos sintéticos o TNR caiu um caso (J18F deixou de ser pego), o que mostra que o ajuste não é de graça; (4) as folhas continuam sem rótulo humano de verdade. Com TPR de 0,91 e TNR de 1,0 o juiz já passa de TPR + TNR > 1 e Rogan-Gladen seria calculável, mas com prevalência real perto de zero a correção não acrescenta nada: use o juiz como alarme para revisar os FAIL, não como medidor.
+
+## Promptfoo (executado em 15/12/2026)
+
+Resultado de `promptfoo eval --repeat 3` (600 chamadas, 15 min, 0 erros de execução). Falhas em 300 respostas por versão:
+
+| Versão | estrutura | categoria | severidade |
+|---|---|---|---|
+| v2 | 0 | 3 | 25 |
+| v4 | 0 | 4 | 14 |
+
+- **Equivalência com o gate:** as asserções de `promptfoo/asserts.py`, aplicadas aos traces salvos do gate, dão exatamente os mesmos números (v2: categoria 6, severidade 24; v4: categoria 4, severidade 9). A lógica é a mesma.
+- **Diferença para o gate nesta rodada:** são respostas novas do modelo, então os números variam. A severidade da v4 foi 14/300 (4,7%) contra 9/300 (3,0%) no gate, ainda abaixo do limite de 5%, mas bem mais perto dele. É mais um sinal de que o limite de 5% tem pouca folga (ver "Limites do gate"). O gate continua sendo a fonte oficial, porque usa os traces congelados.
+- **Código de saída 100:** o Promptfoo retorna 100 quando algum caso falha, não é erro de execução. Para usar no CI é preciso tratar isso (ex.: `--no-fail` ou um limiar).
+- Primeiro uso do Promptfoo; o `promptfoo view` ainda não foi aberto.
+
+## Promptfoo: configuração
+
+Pasta `promptfoo/`: `promptfooconfig.yaml` compara v2 e v4 sobre `data/chamados.csv` com três asserções (estrutura, categoria, severidade), que reaproveitam `triagem/checks.py` via `asserts.py`. O provedor `provedor_claude_cli.py` chama `claude -p` pelo mesmo código do runner, sem chave de API.
+
+- **Como rodar** (precisa do Node LTS), a partir de `promptfoo/`: `npx promptfoo@latest eval -c promptfooconfig.yaml --repeat 3` e depois `npx promptfoo@latest view`. Testado com Node 26 e Windows.
+- **O que o Promptfoo não substitui:** Wilson, McNemar, kappa, partições e o gate (`scripts/gate.py`) continuam sendo a fonte dos números. A comparação das taxas entre os dois deve bater; se não bater, o bug está no YAML ou nas asserções.
+
+## Roteiro das 4 semanas
+
+**Semana 1: erros e rubrica.** Rode a v1, leia todas as respostas sem automatizar, anote as falhas, agrupe em 4 a 6 modos de falha e ajuste `rubric/rubrica.md`.
+
+**Semana 2: rótulos e checagens.** Rotule os traces com PASS/FAIL por modo de falha (idealmente um segundo rotulador em 30 traces, para medir o kappa com `triagem.stats.kappa_cohen`). Acrescente checagens em código para o que der.
+
+**Semana 3: juiz de LLM validado.** Para o que o código não pega (por exemplo, "inventa informação"), construa um juiz e meça TPR/TNR contra os seus rótulos, em casos separados dos usados para ajustar o juiz. Use `rogan_gladen` para corrigir a taxa observada.
+
+**Semana 4: regressão e CI.** Compare v1 e v2 com `mcnemar_exato` e intervalos de Wilson. Configure o Promptfoo com os testes e o gate. Escreva o relatório de uma página.
+
+## Números que o relatório final deve mostrar
+
+- Taxa de falha por modo de falha, v1 contra v2, com intervalo de 95%.
+- Concordância entre rotuladores (kappa).
+- TPR e TNR do juiz e a taxa de acerto corrigida.
+- Custo por execução do conjunto completo.
+- Um caso em que o juiz errou e o que você aprendeu.
+
+## Limites conhecidos
+
+- O gabarito de severidade tem julgamento humano: casos ambíguos e com dois problemas aceitam mais de uma resposta razoável. Revise o gabarito junto com a rubrica.
+- 100 chamados dão intervalos largos (por exemplo, 8 falhas em 25 vai de 17% a 52%). Não conclua nada de diferenças pequenas.
+- A checagem de dado sensível só pega CPF e os valores listados em `dados_sensiveis`; nomes e outros dados só são pegos se estiverem na lista.
+- O dataset é sintético e escrito por mim a partir de padrões comuns de suporte; ele não representa a distribuição de um sistema real.
+
+## Estrutura
+
+```
+triagem/          checks.py, stats.py, avaliacao.py, runner.py
+scripts/          gerar_chamados.py, avaliar.py
+prompts/          v1.txt, v2.txt
+rubric/           rubrica.md
+data/             chamados.csv (gerado), traces_*.csv (suas execuções)
+tests/            testes unitários (unittest)
+```

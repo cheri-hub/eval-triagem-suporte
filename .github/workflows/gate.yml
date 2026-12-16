@@ -1,0 +1,26 @@
+﻿name: gate-triagem
+
+# Roda o gate em cada mudança de prompt. O gate lê as respostas já gravadas em data/
+# (3 rodadas por conjunto). Para gerar respostas novas, rode localmente:
+#   python scripts/gate.py vN --rodar
+# e inclua os CSVs no commit: o CLI do Claude exige login interativo, então não roda aqui.
+
+on:
+  pull_request:
+    paths: ["prompts/**", "triagem/**", "scripts/**", "data/**", "tests/**"]
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes unitários
+        run: python -m unittest discover -s tests -t .
+      - name: Integridade do conjunto de validação
+        run: python -c "import hashlib,pathlib;e=pathlib.Path('data/validacao.sha256').read_text().split()[0];a=hashlib.sha256(pathlib.Path('data/validacao.csv').read_bytes()).hexdigest();assert a==e,'validacao.csv foi alterado'"
+      - name: Gate da versão atual do prompt
+        run: python scripts/gate.py v4

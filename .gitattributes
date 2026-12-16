@@ -1,0 +1,8 @@
+# Os CSVs e os arquivos de hash não podem mudar de bytes: o gate confere o SHA-256 da validação.
+*.csv -text
+*.sha256 -text
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
