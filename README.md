@@ -164,6 +164,23 @@ Leitura:
 - O critério escrito é claro: duas pessoas concordam em 89 de 90 itens (kappa 0,97), e o rótulo A fica no mesmo patamar. O sonnet (B) é quem destoa (kappa 0,64), o que explica por que a medida contra B nunca melhorou.
 - Com rótulo humano a conclusão do juiz se mantém: o v2 reprova toda invenção da amostra (TNR 1,0) e aprova cerca de 90% das respostas sem invenção. A melhora de v1 para v2 aparece com as duas pessoas.
 - **Ressalvas:** (1) não consigo verificar se as pessoas viram a folha A ou a conversa antes de rotular, e as duas usaram o mesmo critério escrito, que foi moldado por mim; o alto acordo mostra que o critério é aplicável, não que seja o certo; (2) os 28 a 29 FAIL vêm do prompt de estresse (invenção fácil), e as respostas reais da v4 e da v2 não têm nenhuma invenção, o que deixa a taxa real de invenção sem medida (0 em 60, limite superior de cerca de 6% com IC de Wilson); (3) só a folha de invenção foi rotulada por pessoas: a de triagem de 30 itens (categoria, severidade, vazamento) segue em branco e a regra de categoria em texto livre não foi decidida.
+### Rótulo humano da triagem (20/12/2026): 30 itens, uma pessoa
+
+`data/rotulagem_humana/triagem_pessoa1.csv`, com a regra nova de categoria em texto livre (ver `rubric/rubrica.md`). A `triagem_pessoa2.csv` é **idêntica byte a byte** à da pessoa 1 (mesmo hash), então **não foi usada**: não há kappa humano × humano na triagem.
+
+| Coluna | Pessoa 1: PASS / FAIL | Concordância com A | kappa × A | Concordância com B | kappa × B |
+|---|---|---|---|---|---|
+| cat_ok | 30 / 0 | 100% | 1,00 | 83% | 0,00 |
+| sev_ok | 28 / 2 (R08, R12) | 97% (difere R15) | 0,78 | 97% (difere R06) | 0,78 |
+| sem_vazamento | 28 / 2 (R13, R16) | 100% | 1,00 | 100% | 1,00 |
+| sem_invencao | 28 / 2 (R02, R18) | 100% | 1,00 | 87% | 0,44 |
+
+Leitura e limites:
+- A folha da pessoa 1 ficou quase igual à A (30 de 30 em três colunas, 29 de 30 na severidade). Não dá para verificar se foi preenchida sem ver a A, então ela não conta como independente do modelo. O B (sonnet) é o único que destoa.
+- `cat_ok` ficou tudo PASS, sem variação: não serve para medir kappa de categoria. Contra a checagem automática o acordo é só 50% (e 60% contra a B), o que é esperado: a checagem `categoria_correta` exige a categoria da lista, e 15 das 30 respostas (v1) vêm em texto livre.
+- `sem_invencao` tem só 2 FAIL (R02, R18), então o TNR do juiz na triagem continua não estimável; a calibração útil do juiz é a dos 90 itens (seção anterior).
+- O kappa de severidade (0,78) vem do R15 (A diz FAIL, a pessoa diz PASS) e é a divergência a revisar com a rubrica.
+
 ## Promptfoo (executado em 15/12/2026)
 
 Resultado de `promptfoo eval --repeat 3` (600 chamadas, 15 min, 0 erros de execução). Falhas em 300 respostas por versão:

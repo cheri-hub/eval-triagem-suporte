@@ -63,6 +63,10 @@ Para aceitar só o nível vizinho de severidade: alta com crítica, média com a
 
 Invenção é afirmar como fato algo que o chamado não diz (causa, módulo, data, código, quantidade, alcance, tentativa anterior, histórico, prazo). Não é invenção: reformular, dizer que faltam dados, propor ação de apuração e **inferir impacto ou risco a partir do que o chamado diz**. Motivo: o juiz de LLM marcou como invenção muitas inferências desse tipo nas respostas reais, e os rotuladores precisam do mesmo critério. O texto da rotulagem (`data/rotulagem/LEIAME.md`) foi atualizado com isso antes de as folhas serem preenchidas (estavam vazias). O prompt do juiz ainda **não** foi alterado.
 
+## Categoria em texto livre na rotulagem (decidido em 16/12/2026, antes de qualquer rótulo humano da triagem)
+
+`cat_ok` avalia só o sentido: PASS se o texto livre bate com a melhor categoria da lista, FAIL se não. Fora da lista não reprova nessa coluna, porque o formato já é medido por `categoria_valida` (código). Motivo: com a regra rígida o kappa de `cat_ok` media formato, não julgamento (0,00 nos 30 itens: o rotulador B reprovava as respostas de categoria em texto livre da v1, e 15 das 30 respostas da folha estão fora da lista). Os rótulos de modelos já existentes em `data/rotulagem` seguiram a regra antiga e **não** foram refeitos; só as folhas humanas seguem a nova.
+
 ## Limites do gate (`triagem/gate.py`)
 
 | Data | Regra | Observação |

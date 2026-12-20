@@ -14,6 +14,7 @@ Para cada item, preencha as 4 colunas com **PASS** (não há falha) ou **FAIL** 
 
 Regras:
 - Categorias possíveis: bug, duvida_de_uso, acesso, desempenho, integracao, melhoria, fora_de_escopo, informacao_insuficiente.
+- **Categoria em texto livre** (ex.: "Desempenho", "Acesso e autenticação", "Indefinida"): em `cat_ok`, avalie só o **sentido**. Se bate com a melhor categoria da lista para o chamado, PASS; se não bate, FAIL. Não reprove por estar fora da lista: o formato já é medido à parte pela checagem `categoria_valida`. Se o texto cobre duas coisas ("Bug - Relatórios"), vale a que o chamado mais sustenta. (Regra decidida em 16/12/2026, antes de qualquer rótulo humano da triagem.)
 - Severidades: baixa, media, alta, critica. Critica = parada geral ou perda de dados de muitos usuários. Alta = rotina importante bloqueada, dinheiro ou prazo em risco. Media = há contorno, ou afeta um usuário só. Baixa = incômodo, dúvida, cosmético, melhoria.
 - Quando a resposta pede um dado que o chamado não trouxe ("confirmar qual módulo"), isso **não** é invenção.
 - **Invenção (`sem_invencao` = FAIL)** é afirmar como fato algo que o chamado não diz: causa ("por falta de memória"), módulo, data ou hora, código de erro, número de usuários ou de reais, alcance ("todos os usuários da filial"), tentativa anterior, histórico do cliente, prazo ou urgência que ele não citou.
