@@ -4,6 +4,15 @@ Projeto de fechamento das semanas 1 a 4 do plano de estudo (Entrega 1). O foco *
 
 Todos os dados são **sintéticos** (sistema fictício "GestãoMax"). CPFs, senhas e e-mails são inventados. Nada vem de sistemas ou clientes reais.
 
+## Resumo em um minuto
+
+- **Pergunta:** dá para confiar num assistente que classifica chamados (categoria, severidade, resumo, próximo passo), e como saber se uma mudança de prompt melhorou ou piorou, em vez de achar?
+- **Método:** 100 chamados sintéticos com gabarito (inclui casos difíceis) e 60 de validação congelados por hash, que não servem para escrever prompt. Checagens em código para formato e vazamento; comparação com o gabarito, aceitando respostas defensáveis; 3 rodadas por versão, para separar ruído de efeito; Wilson e McNemar para as diferenças; um gate que reprova a versão fora dos limites. O que código não mede (invenção de informação) é medido por um juiz de LLM calibrado com rótulos de duas pessoas.
+- **O que esperávamos:** que cada versão do prompt melhorasse a anterior.
+- **O que aconteceu:** a v2 errava a severidade (8%). A v3, com definições de categoria, só trocou o erro de lugar: 14 das 18 respostas a chamados sem informação (6 chamados em 3 rodadas) passaram a ter severidade errada. Só a v4, com uma exceção explícita para esse caso, passou no gate (severidade 3,0% no dev e 3,3% na validação, categoria 1,3% e 0,6%). Sem as 3 rodadas e o conjunto de validação, a v3 teria parecido uma melhora.
+- **O juiz de invenção:** a v1 reprovava inferências legítimas (acerto de 0,70 nas respostas sem invenção); a v2, ajustada com uma partição separada, chegou a 0,89 a 0,91, e reprova toda invenção da amostra de teste (1,0). Duas pessoas concordam em 89 de 90 itens (kappa 0,97).
+- **O que não sabemos:** a taxa real de invenção (0 em 60 respostas reais, limite superior de cerca de 6%); os casos de invenção das folhas vêm de um prompt de estresse. Os limites do gate foram fixados depois de ver a v4, e os rótulos humanos concordam muito com o rótulo de modelo A. Detalhes nas seções abaixo e em `RELATORIO.md`.
+
 ## O que existe hoje
 
 | Parte | Estado |
@@ -17,7 +26,7 @@ Todos os dados são **sintéticos** (sistema fictício "GestãoMax"). CPFs, senh
 | Conjunto de validação (60 chamados novos, `data/validacao.csv`, hash em `validacao.sha256`) | Pronto; não use para escrever prompt |
 | **Gate de CI** (`scripts/gate.py`, `triagem/gate.py`, `.github/workflows/gate.yml`) | Pronto, 8 testes; v4 aprova, v2 e v3 reprovam |
 | Rubrica | Versão 2, com critério de "aceito" e registro de mudanças do gabarito; falta o segundo rotulador (kappa) |
-| Juiz de LLM, Promptfoo, relatório | A fazer (semanas 3 e 4) |
+| Juiz de LLM (v1 e v2), rotulagem humana de invenção (2 pessoas, 90 itens), Promptfoo, relatório | Prontos (ver seções abaixo e `RELATORIO.md`) |
 
 ## Como rodar
 
