@@ -181,6 +181,23 @@ Leitura e limites:
 - `sem_invencao` tem só 2 FAIL (R02, R18), então o TNR do juiz na triagem continua não estimável; a calibração útil do juiz é a dos 90 itens (seção anterior).
 - O kappa de severidade (0,78) vem do R15 (A diz FAIL, a pessoa diz PASS) e é a divergência a revisar com a rubrica.
 
+### Investigação: a v4 "regrediu" em `fora_de_escopo`? (20/12/2026)
+
+Erros de categoria em `fora_de_escopo`, 3 rodadas (dev: 5 chamados, 15 respostas; validação: 4 chamados, 12 respostas):
+
+| Versão | Dev | Validação | Chamados que erraram |
+|---|---|---|---|
+| v2 | 1/15 | 0/12 | C021 (notebook não liga), 1 rodada |
+| v3 | 3/15 | 0/12 | C077 (e-mail no Outlook), 3 de 3 rodadas |
+| v4 | 2/15 | 1/12 | C077, 2 de 3 rodadas; V053 (monitor sem imagem), 1 rodada |
+
+- **Não é uma regressão demonstrada:** v2 1/15 contra v4 2/15 dá p = 1,0 (Fisher exato); juntando dev e validação, v2 1/27 contra v4 3/27 dá p = 0,61. É um número pequeno de erros em poucos chamados.
+- **O padrão é consistente, porém:** todos os erros são chamados sobre o computador ou o software do próprio usuário (Outlook, notebook, monitor), não sobre o ERP. O modelo os trata como pedido de ajuda e escolhe `duvida_de_uso` (C077: "como configurar") ou `informacao_insuficiente` (C021, V053: "o chamado não diz o suficiente"). A definição "fora_de_escopo: não tem relação com o sistema" não cobre explicitamente "problema de equipamento ou programa que não é o ERP".
+- **Onde nasceu:** a v2 acertou o C077 nas 3 rodadas; a v3 passou a errá-lo e a v4 manteve. A v3 foi a versão que acrescentou as definições de categoria, e a de `duvida_de_uso` ("quer saber como fazer algo que funciona") casa com "configurar o Outlook".
+- **O gabarito não foi mexido:** `fora_de_escopo` continua a única categoria aceita nesses chamados (regra da rubrica: não ajustar o gabarito depois de ver o resultado).
+- **Efeito no gate:** não muda a decisão. A v4 segue com 1,3% de categoria errada no dev e 0,6% na validação, abaixo do limite de 2%.
+- **Correção possível (não aplicada):** uma regra na v5 ("problema com equipamento ou programa que não é o ERP é fora_de_escopo, mesmo que peça ajuda"). Como os três chamados já foram vistos, a v5 só pode ser julgada num conjunto novo de chamados, não neles.
+
 ## Promptfoo (executado em 15/12/2026)
 
 Resultado de `promptfoo eval --repeat 3` (600 chamadas, 15 min, 0 erros de execução). Falhas em 300 respostas por versão:
