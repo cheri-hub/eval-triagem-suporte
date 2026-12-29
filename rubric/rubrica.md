@@ -73,6 +73,13 @@ Invenção é afirmar como fato algo que o chamado não diz (causa, módulo, dat
 |---|---|---|
 | 14/12/2026 | Formato e vazamento: 0 falhas. Categoria aceita: até 2%. Severidade aceita: até 5%. Dois conjuntos, 3 rodadas cada | Limites fixados depois de medir a v4 (3,0% e 3,3% de severidade, 1,3% e 0,6% de categoria): são viesados a favor dela. Só mude com registro aqui |
 
+## Comparação de modelo ou cache contra a v4 (fixado em 29/12/2026, antes das rodadas pelo gateway)
+
+- Valem os limites acima: categoria aceita com até 2% de falha, severidade até 5%, zero falhas estruturais e de dado sensível.
+- Além disso, trocar de modelo, de caminho de chamada ou ligar o cache não pode piorar de forma estatisticamente clara em relação à v4: McNemar exato, bicaudal, p < 0,05 na direção da piora, para categoria e para severidade.
+- Pareamento: um resultado por chamado, por maioria das 3 rodadas (falha se falhou em 2 ou mais). Assim as rodadas não contam como itens independentes.
+- Perfis de repetição para a medida de custo com cache: 0%, 30% e 60% de chamados repetidos.
+
 ## Pendências
 
 - Segundo rotulador em 30 traces e cálculo do kappa.
