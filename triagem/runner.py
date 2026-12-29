@@ -35,6 +35,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 MODELO_PADRAO_CLI = "haiku"
 # Prompt de sistema mínimo: o prompt do experimento (v1/v2) vai inteiro na mensagem do usuário.
 SISTEMA_MINIMO = "Responda exatamente ao que for pedido na mensagem do usuário."
+# O custo é estimativa a preço de lista, não fatura. No backend cli os tokens de entrada
+# incluem o que o próprio CLI acrescenta ao pedido.
+MEDIDAS = ("tokens_entrada", "tokens_saida", "custo_estimado_usd")
 
 
 def montar_prompt(modelo_de_prompt: str, texto_chamado: str) -> str:
@@ -61,6 +64,19 @@ def chamar_cli(prompt: str, modelo: str, binario: str, tempo_limite: int = 180) 
     return chamar_cli_dado(prompt, modelo, binario, tempo_limite).get("result") or ""
 
 
+def uso_do_cli(dado: dict) -> tuple[int, int]:
+    """(tokens de entrada, tokens de saída); a entrada soma os tokens de cache."""
+    uso = dado.get("usage") or {}
+    entrada = sum(uso.get(k, 0) for k in
+                  ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
+    return entrada, uso.get("output_tokens", 0)
+
+
+def medidas(entrada, saida, custo) -> dict:
+    """Colunas de uso do trace; valor desconhecido fica vazio, não zero."""
+    return {c: "" if v is None else v for c, v in zip(MEDIDAS, (entrada, saida, custo))}
+
+
 def chamar_cli_dado(prompt: str, modelo: str, binario: str, tempo_limite: int = 180,
                     sistema: str = SISTEMA_MINIMO) -> dict:
     """Uma chamada não interativa, sem ferramentas e sem sessão salva. Devolve o JSON do CLI."""
@@ -85,7 +101,8 @@ def chamar_cli_dado(prompt: str, modelo: str, binario: str, tempo_limite: int = 
     return dado
 
 
-def chamar_litellm(prompt: str, modelo: str) -> str:
+def chamar_litellm(prompt: str, modelo: str) -> tuple[str, dict]:
+    """(texto da resposta, colunas de uso)."""
     from litellm import completion  # import tardio: só quem usa a API precisa instalar
 
     if modelo.startswith("claude-cli/"):
@@ -94,7 +111,10 @@ def chamar_litellm(prompt: str, modelo: str) -> str:
         registrar()
     resposta = completion(model=modelo, messages=[{"role": "user", "content": prompt}],
                           temperature=0, num_retries=3)
-    return resposta.choices[0].message.content or ""
+    uso = getattr(resposta, "usage", None)
+    custo = (getattr(resposta, "_hidden_params", None) or {}).get("response_cost")
+    return (resposta.choices[0].message.content or "",
+            medidas(getattr(uso, "prompt_tokens", None), getattr(uso, "completion_tokens", None), custo))
 
 
 def main() -> None:
@@ -119,18 +139,24 @@ def main() -> None:
 
     def uma(c: dict) -> dict:
         prompt = montar_prompt(modelo_de_prompt, c["texto"])
+        uso = medidas(None, None, None)
         try:
-            saida = chamar_cli(prompt, modelo, binario) if args.backend == "cli" else chamar_litellm(prompt, modelo)
+            if args.backend == "cli":
+                dado = chamar_cli_dado(prompt, modelo, binario)
+                saida = dado.get("result") or ""
+                uso = medidas(*uso_do_cli(dado), dado.get("total_cost_usd"))
+            else:
+                saida, uso = chamar_litellm(prompt, modelo)
         except Exception as erro:  # uma falha não deve perder a execução inteira
             saida = f"ERRO: {erro}"
-        return {"id": c["id"], "prompt": Path(args.prompt).name, "modelo": modelo, "saida": saida}
+        return {"id": c["id"], "prompt": Path(args.prompt).name, "modelo": modelo, "saida": saida, **uso}
 
     trabalhadores = args.workers if args.backend == "cli" else 1
     with ThreadPoolExecutor(max_workers=max(1, trabalhadores)) as pool:
         linhas = list(pool.map(uma, chamados))
 
     with open(args.saida, "w", newline="", encoding="utf-8-sig") as f:
-        escritor = csv.DictWriter(f, fieldnames=["id", "prompt", "modelo", "saida"])
+        escritor = csv.DictWriter(f, fieldnames=["id", "prompt", "modelo", "saida", *MEDIDAS])
         escritor.writeheader()
         escritor.writerows(linhas)
     erros = sum(l["saida"].startswith("ERRO:") for l in linhas)

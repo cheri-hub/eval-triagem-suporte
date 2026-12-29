@@ -11,17 +11,9 @@ from __future__ import annotations
 
 import subprocess
 
-from .runner import SISTEMA_MINIMO, chamar_cli_dado, localizar_claude
+from .runner import SISTEMA_MINIMO, chamar_cli_dado, localizar_claude, uso_do_cli
 
 NOME = "claude-cli"
-
-
-def uso_do_cli(dado: dict) -> tuple[int, int]:
-    """(tokens de entrada, tokens de saída); a entrada soma os tokens de cache."""
-    uso = dado.get("usage") or {}
-    entrada = sum(uso.get(k, 0) for k in
-                  ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
-    return entrada, uso.get("output_tokens", 0)
 
 
 def registrar() -> None:

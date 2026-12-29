@@ -60,6 +60,7 @@ python -m triagem.runner --backend litellm --prompt prompts/v4.txt --saida data/
 ```
 
 - O custo devolvido é a estimativa a preço de lista do CLI, não uma fatura.
+- Os traces do `triagem.runner` (nos dois backends) trazem `tokens_entrada`, `tokens_saida` e `custo_estimado_usd`; custo desconhecido ou erro ficam vazios. Os traces antigos não têm essas colunas e continuam valendo.
 - Os tokens de entrada incluem o que o CLI acrescenta por conta própria.
 - Cada chamada abre um processo, e neste backend o runner roda uma por vez.
 - É para desenvolvimento local, não para atender outras pessoas com a sua assinatura.
