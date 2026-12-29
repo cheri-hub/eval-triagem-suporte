@@ -49,6 +49,22 @@ python scripts/avaliar.py data/traces_v1.csv
 python scripts/avaliar.py data/traces_v2.csv --gate
 ```
 
+## LiteLLM com o `claude -p` (opcional)
+
+`triagem/provedor_litellm.py` é um provedor customizado do LiteLLM: o pedido passa pelo LiteLLM e é respondido pelo CLI, sem chave de API.
+
+```powershell
+python -m pip install -r requirements-gateway.txt
+$env:TRIAGEM_MODEL = "claude-cli/claude-haiku-5-5"
+python -m triagem.runner --backend litellm --prompt prompts/v4.txt --saida data/traces_gateway.csv --limite 3
+```
+
+- O custo devolvido é a estimativa a preço de lista do CLI, não uma fatura.
+- Os tokens de entrada incluem o que o CLI acrescenta por conta própria.
+- Cada chamada abre um processo, e neste backend o runner roda uma por vez.
+- É para desenvolvimento local, não para atender outras pessoas com a sua assinatura.
+- Ensaiados em 29/12/2026, em script à parte: cache local, fallback do `Router` e timeout. Não testados: modo proxy, orçamento por usuário, streaming e chamadas assíncronas.
+
 ## Gate de CI
 
 ```powershell

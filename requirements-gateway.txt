@@ -1,0 +1,3 @@
+# Opcional: só para o backend litellm. O restante do projeto usa apenas a biblioteca padrão.
+# Versão fixada de propósito (houve versões maliciosas do LiteLLM no PyPI).
+litellm==1.115.1

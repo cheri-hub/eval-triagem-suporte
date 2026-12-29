@@ -4,7 +4,8 @@ Por padrão chama o Claude pelo CLI (`claude -p`), usando o login que você já 
 
     python -m triagem.runner --prompt prompts/v1.txt --saida data/traces_v1.csv --limite 3
 
-Para usar uma API via LiteLLM, passe --backend litellm (precisa de pip install litellm e da chave do provedor).
+Com --backend litellm (pip install -r requirements-gateway.txt), use uma API (precisa da chave do provedor)
+ou TRIAGEM_MODEL=claude-cli/<modelo>, que passa pelo LiteLLM e responde com o `claude -p`, sem chave.
 
 Variáveis de ambiente:
     CLAUDE_BIN      caminho do claude.exe, se não estiver no PATH
@@ -56,11 +57,17 @@ def localizar_claude() -> str:
 
 
 def chamar_cli(prompt: str, modelo: str, binario: str, tempo_limite: int = 180) -> str:
-    """Uma chamada não interativa, sem ferramentas e sem sessão salva."""
+    """Só o texto da resposta."""
+    return chamar_cli_dado(prompt, modelo, binario, tempo_limite).get("result") or ""
+
+
+def chamar_cli_dado(prompt: str, modelo: str, binario: str, tempo_limite: int = 180,
+                    sistema: str = SISTEMA_MINIMO) -> dict:
+    """Uma chamada não interativa, sem ferramentas e sem sessão salva. Devolve o JSON do CLI."""
     comando = [
         binario, "-p", "--output-format", "json",
         "--no-session-persistence", "--tools", "", "--disable-slash-commands",
-        "--strict-mcp-config", "--system-prompt", SISTEMA_MINIMO, "--model", modelo,
+        "--strict-mcp-config", "--system-prompt", sistema, "--model", modelo,
     ]
     # cwd neutro: evita carregar o CLAUDE.md e a memória do projeto
     with tempfile.TemporaryDirectory() as pasta:
@@ -75,12 +82,16 @@ def chamar_cli(prompt: str, modelo: str, binario: str, tempo_limite: int = 180) 
         if "Not logged in" in motivo:
             motivo += f" (rode: & '{binario}' auth login)"
         raise RuntimeError(f"claude devolveu erro: {motivo}")
-    return dado.get("result") or ""
+    return dado
 
 
 def chamar_litellm(prompt: str, modelo: str) -> str:
     from litellm import completion  # import tardio: só quem usa a API precisa instalar
 
+    if modelo.startswith("claude-cli/"):
+        from .provedor_litellm import registrar
+
+        registrar()
     resposta = completion(model=modelo, messages=[{"role": "user", "content": prompt}],
                           temperature=0, num_retries=3)
     return resposta.choices[0].message.content or ""
