@@ -80,6 +80,24 @@ python -m triagem.runner --prompt prompts/v4.txt --saida data/traces_uso.csv --l
 - O limite olha o que já foi gasto, então a última chamada aceita pode passar dele, e com `--workers` maior que 1 passam as que já tinham começado.
 - Com limite ligado, uma chamada com custo desconhecido no dia bloqueia as próximas do usuário. Chamadas que falharam não contam no gasto, porque o custo delas não é informado.
 
+## Roteamento com retry e fallback (opcional)
+
+`triagem/roteamento.py`. Liga com `--reserva`; `TRIAGEM_MODEL` é a rota principal.
+
+```powershell
+$env:TRIAGEM_MODEL = "claude-haiku-5-5"
+python -m triagem.runner --prompt prompts/v4.txt --saida data/traces_rota.csv --limite 3 --reserva claude-sonnet-5-6 --banco uso.db
+```
+
+**As duas rotas são do mesmo provedor:** isso testa roteamento e fallback, mas não protege contra a queda do provedor.
+
+- **Falha:** erro, tempo estourado (`--tempo-limite`, padrão de 60 s) ou resposta que não é um JSON com os quatro campos. A principal é repetida uma vez (`--repeticoes`) e então a reserva é chamada uma vez.
+- **Log:** cada tentativa é uma linha, com a rota, o modelo, o número da tentativa e a situação (`invalida` para resposta fora do formato). A linha `ok` diz quem atendeu e em quantas tentativas.
+- **Trace:** a coluna `modelo` diz quem respondeu; tokens e custo somam as chamadas que responderam, inclusive as fora do formato. Chamadas com erro ou tempo estourado não informam uso.
+- **Cache e limite:** o cache é separado por modelo; o limite é o mesmo para as duas rotas, e a recusa não é repetida nem vai para a reserva.
+- Se nenhuma tentativa vier no formato, o trace guarda a resposta do modelo, para o gate contar.
+- **Não use em rodadas de avaliação:** o resultado misturaria dois modelos.
+
 ## Gate de CI
 
 ```powershell

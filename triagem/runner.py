@@ -9,6 +9,7 @@ ou TRIAGEM_MODEL=claude-cli/<modelo>, que passa pelo LiteLLM e responde com o `c
 
 Opcional: --banco uso.db grava um log de cada chamada; com ele, --cache responde pedidos idênticos
 sem chamar o modelo e --limite-custo recusa chamadas depois do gasto do dia (ver triagem/registro.py).
+Com --reserva <modelo>, uma falha é repetida e depois vai para a reserva (ver triagem/roteamento.py).
 
 Variáveis de ambiente:
     CLAUDE_BIN      caminho do claude.exe, se não estiver no PATH
@@ -34,7 +35,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .avaliacao import caminho_chamados, ler_csv
-from .registro import Registro
+from .registro import Registro, conferir
+from .roteamento import descrever, resposta_de_triagem, rotear
 
 RAIZ = Path(__file__).resolve().parent.parent
 MODELO_PADRAO_CLI = "haiku"
@@ -106,7 +108,8 @@ def chamar_cli_dado(prompt: str, modelo: str, binario: str, tempo_limite: int = 
     return dado
 
 
-def chamar_litellm(prompt: str, modelo: str) -> tuple[str, dict]:
+def chamar_litellm(prompt: str, modelo: str, tempo_limite: float | None = None,
+                   repeticoes: int = 3) -> tuple[str, dict]:
     """(texto da resposta, colunas de uso)."""
     from litellm import completion  # import tardio: só quem usa a API precisa instalar
 
@@ -115,7 +118,8 @@ def chamar_litellm(prompt: str, modelo: str) -> tuple[str, dict]:
 
         registrar()
     resposta = completion(model=modelo, messages=[{"role": "user", "content": prompt}],
-                          temperature=0, num_retries=3)
+                          temperature=0, num_retries=repeticoes,
+                          **({"timeout": tempo_limite} if tempo_limite else {}))
     uso = getattr(resposta, "usage", None)
     custo = (getattr(resposta, "_hidden_params", None) or {}).get("response_cost")
     return (resposta.choices[0].message.content or "",
@@ -135,7 +139,13 @@ def main() -> None:
                         help="responder pedido idêntico pelo banco; não use em rodadas de avaliação")
     parser.add_argument("--limite-custo", type=float, help="US$ por usuário e por dia (estimativa)")
     parser.add_argument("--usuario", default=os.environ.get("TRIAGEM_USUARIO") or "local")
+    parser.add_argument("--reserva", help="modelo da rota reserva; liga o retry e o fallback")
+    parser.add_argument("--repeticoes", type=int, help="repetições na rota principal (padrão: 1)")
+    parser.add_argument("--tempo-limite", type=float,
+                        help="segundos por chamada (padrão: 60 com --reserva; sem ela, o de antes)")
     args = parser.parse_args()
+    if args.repeticoes is not None and not args.reserva:
+        parser.error("--repeticoes precisa de --reserva")
     if not args.banco and (args.cache or args.limite_custo is not None):
         parser.error("--cache e --limite-custo precisam de --banco")
 
@@ -152,24 +162,38 @@ def main() -> None:
     registro = Registro(args.banco, args.usuario, args.limite_custo, args.cache) if args.banco else None
     sistema = SISTEMA_MINIMO if args.backend == "cli" else ""
 
-    def chamar(prompt: str) -> tuple[str, dict]:
+    tempo = args.tempo_limite or (60 if args.reserva else None)
+    repeticoes = 1 if args.repeticoes is None else args.repeticoes
+
+    def chamar(prompt: str, alvo: str) -> tuple[str, dict]:
         if args.backend == "litellm":
-            return chamar_litellm(prompt, modelo)
-        dado = chamar_cli_dado(prompt, modelo, binario)
+            # com reserva, quem repete é o roteamento: assim o log conta todas as tentativas
+            return chamar_litellm(prompt, alvo, tempo, 0 if args.reserva else 3)
+        dado = chamar_cli_dado(prompt, alvo, binario, tempo or 180)
         return dado.get("result") or "", medidas(*uso_do_cli(dado), dado.get("total_cost_usd"))
+
+    def pedir(prompt, chamado_id, alvo, rota="principal", tentativa=1, validar=None):
+        if registro:
+            return registro.chamar(args.backend, alvo, sistema, prompt, chamado_id,
+                                   lambda: chamar(prompt, alvo), rota, tentativa, validar)
+        saida, uso = chamar(prompt, alvo)
+        conferir(saida, uso, validar)
+        return saida, uso
 
     def uma(c: dict) -> dict:
         prompt = montar_prompt(modelo_de_prompt, c["texto"])
         uso = medidas(None, None, None)
+        usado = modelo
         try:
-            if registro:
-                saida, uso = registro.chamar(args.backend, modelo, sistema, prompt, c["id"],
-                                             lambda: chamar(prompt))
+            if args.reserva:
+                rotas = [("principal", modelo, 1 + repeticoes), ("reserva", args.reserva, 1)]
+                saida, uso, usado = rotear(rotas, lambda rota, alvo, tentativa: pedir(
+                    prompt, c["id"], alvo, rota, tentativa, resposta_de_triagem))
             else:
-                saida, uso = chamar(prompt)
+                saida, uso = pedir(prompt, c["id"], modelo)
         except Exception as erro:  # uma falha não deve perder a execução inteira
-            saida = f"ERRO: {erro}"
-        return {"id": c["id"], "prompt": Path(args.prompt).name, "modelo": modelo, "saida": saida, **uso}
+            saida = f"ERRO: {descrever(erro)}"
+        return {"id": c["id"], "prompt": Path(args.prompt).name, "modelo": usado, "saida": saida, **uso}
 
     trabalhadores = args.workers if args.backend == "cli" else 1
     with ThreadPoolExecutor(max_workers=max(1, trabalhadores)) as pool:
