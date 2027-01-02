@@ -1,4 +1,5 @@
 import csv
+import io
 import sys
 import tempfile
 import types
@@ -60,6 +61,47 @@ class TestRunnerGravaCusto(unittest.TestCase):
             linha = rodar()
         self.assertTrue(linha["saida"].startswith("ERRO:"))
         self.assertEqual([linha[c] for c in NOVAS], ["", "", ""])
+
+
+class TestRunnerComBanco(unittest.TestCase):
+    def setUp(self):
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.banco = str(Path(pasta.name) / "log.db")
+
+    def duas_execucoes(self, *extra):
+        with mock.patch.object(runner, "chamar_cli_dado", return_value=DADO) as modelo:
+            linhas = [rodar("--banco", self.banco, *extra) for _ in range(2)]
+        return modelo.call_count, linhas
+
+    def test_com_cache_a_repeticao_nao_chama_o_modelo(self):
+        chamadas, linhas = self.duas_execucoes("--cache")
+        self.assertEqual(chamadas, 1)
+        self.assertEqual(linhas[1]["saida"], "ok")
+        self.assertEqual([linhas[1][c] for c in NOVAS], ["0", "0", "0.0"])
+
+    def test_sem_a_flag_de_cache_chama_as_duas_vezes(self):
+        self.assertEqual(self.duas_execucoes()[0], 2)
+
+    def test_limite_de_custo_recusa_e_o_trace_diz_por_que(self):
+        chamadas, linhas = self.duas_execucoes("--limite-custo", "0.5")
+        self.assertEqual(chamadas, 1)
+        self.assertRegex(linhas[1]["saida"], "^ERRO: limite")
+
+    def test_cache_ou_limite_sem_banco_e_erro_de_uso(self):
+        for extra in (["--cache"], ["--limite-custo", "1"]):
+            erros = io.StringIO()
+            with mock.patch.object(sys, "stderr", erros), self.assertRaises(SystemExit):
+                rodar(*extra)
+            self.assertIn("precisam de --banco", erros.getvalue())
+
+    def test_backend_litellm_tambem_usa_o_cache(self):
+        falso = litellm_falso({"response_cost": 0.25})
+        with mock.patch.dict(sys.modules, {"litellm": falso}):
+            with mock.patch.object(falso, "completion", wraps=falso.completion) as modelo:
+                for _ in range(2):
+                    rodar("--backend", "litellm", "--banco", self.banco, "--cache", modelo="x/y")
+        self.assertEqual(modelo.call_count, 1)
 
 
 class TestTracesAntigos(unittest.TestCase):

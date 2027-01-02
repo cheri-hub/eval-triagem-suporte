@@ -66,6 +66,20 @@ python -m triagem.runner --backend litellm --prompt prompts/v4.txt --saida data/
 - É para desenvolvimento local, não para atender outras pessoas com a sua assinatura.
 - Ensaiados em 29/12/2026, em script à parte: cache local, fallback do `Router` e timeout. Não testados: modo proxy, orçamento por usuário, streaming e chamadas assíncronas.
 
+## Log, cache e limite de custo (opcional)
+
+`triagem/registro.py`, só com a biblioteca padrão. Vale nos dois backends do runner e só liga com `--banco`.
+
+```powershell
+python -m triagem.runner --prompt prompts/v4.txt --saida data/traces_uso.csv --limite 3 --banco uso.db --cache --limite-custo 0.10
+```
+
+- **Log:** cada chamada fica na tabela `chamadas` com usuário, modelo, id do chamado, tokens, custo estimado, se veio do cache e a situação (`ok`, `erro`, `recusada`). O texto do pedido não é gravado; o banco não entra no repositório.
+- **Cache exato** (`--cache`): um pedido idêntico (backend, modelo, prompt de sistema e prompt com o chamado) sai do banco, sem chamar o modelo, com tokens e custo zero. **Não use em rodadas de avaliação:** as rodadas seguintes repetiriam a primeira. Com cache, use o nome completo do modelo, porque a chave não muda quando um apelido passa a apontar para outra versão.
+- **Limite** (`--limite-custo`, em US$): por usuário (`--usuario` ou `TRIAGEM_USUARIO`) e por dia. Sem a flag não há limite. Passou do limite, a chamada é recusada antes de ir ao modelo; o cache continua respondendo.
+- O limite olha o que já foi gasto, então a última chamada aceita pode passar dele, e com `--workers` maior que 1 passam as que já tinham começado.
+- Com limite ligado, uma chamada com custo desconhecido no dia bloqueia as próximas do usuário. Chamadas que falharam não contam no gasto, porque o custo delas não é informado.
+
 ## Gate de CI
 
 ```powershell
