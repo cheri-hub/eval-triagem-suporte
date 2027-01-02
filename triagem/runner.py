@@ -7,9 +7,13 @@ Por padrão chama o Claude pelo CLI (`claude -p`), usando o login que você já 
 Com --backend litellm (pip install -r requirements-gateway.txt), use uma API (precisa da chave do provedor)
 ou TRIAGEM_MODEL=claude-cli/<modelo>, que passa pelo LiteLLM e responde com o `claude -p`, sem chave.
 
+Opcional: --banco uso.db grava um log de cada chamada; com ele, --cache responde pedidos idênticos
+sem chamar o modelo e --limite-custo recusa chamadas depois do gasto do dia (ver triagem/registro.py).
+
 Variáveis de ambiente:
     CLAUDE_BIN      caminho do claude.exe, se não estiver no PATH
     TRIAGEM_MODEL   modelo (padrão no CLI: haiku). No LiteLLM, formato provedor/modelo
+    TRIAGEM_USUARIO usuário do log e do limite (padrão: local)
 
 Limites desta versão: o CLI não permite fixar temperatura, então duas rodadas do mesmo prompt
 podem diferir um pouco. Cada chamada abre um processo, então o conjunto de 100 leva alguns minutos.
@@ -30,6 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .avaliacao import caminho_chamados, ler_csv
+from .registro import Registro
 
 RAIZ = Path(__file__).resolve().parent.parent
 MODELO_PADRAO_CLI = "haiku"
@@ -125,9 +130,16 @@ def main() -> None:
     parser.add_argument("--limite", type=int, default=0, help="rodar só os N primeiros (0 = todos)")
     parser.add_argument("--backend", choices=["cli", "litellm"], default="cli")
     parser.add_argument("--workers", type=int, default=3, help="chamadas em paralelo (só no backend cli)")
+    parser.add_argument("--banco", help="arquivo SQLite com o log das chamadas (ex.: uso.db)")
+    parser.add_argument("--cache", action="store_true",
+                        help="responder pedido idêntico pelo banco; não use em rodadas de avaliação")
+    parser.add_argument("--limite-custo", type=float, help="US$ por usuário e por dia (estimativa)")
+    parser.add_argument("--usuario", default=os.environ.get("TRIAGEM_USUARIO") or "local")
     args = parser.parse_args()
+    if not args.banco and (args.cache or args.limite_custo is not None):
+        parser.error("--cache e --limite-custo precisam de --banco")
 
-    modelo = os.environ.get("TRIAGEM_MODEL") or (MODELO_PADRAO_CLI if args.backend == "cli" else "")
+    modelo =os.environ.get("TRIAGEM_MODEL") or (MODELO_PADRAO_CLI if args.backend == "cli" else "")
     if not modelo:
         sys.exit("Defina TRIAGEM_MODEL (provedor/modelo no formato do LiteLLM).")
     binario = localizar_claude() if args.backend == "cli" else ""
@@ -137,16 +149,24 @@ def main() -> None:
     if args.limite:
         chamados = chamados[: args.limite]
 
+    registro = Registro(args.banco, args.usuario, args.limite_custo, args.cache) if args.banco else None
+    sistema = SISTEMA_MINIMO if args.backend == "cli" else ""
+
+    def chamar(prompt: str) -> tuple[str, dict]:
+        if args.backend == "litellm":
+            return chamar_litellm(prompt, modelo)
+        dado = chamar_cli_dado(prompt, modelo, binario)
+        return dado.get("result") or "", medidas(*uso_do_cli(dado), dado.get("total_cost_usd"))
+
     def uma(c: dict) -> dict:
         prompt = montar_prompt(modelo_de_prompt, c["texto"])
         uso = medidas(None, None, None)
         try:
-            if args.backend == "cli":
-                dado = chamar_cli_dado(prompt, modelo, binario)
-                saida = dado.get("result") or ""
-                uso = medidas(*uso_do_cli(dado), dado.get("total_cost_usd"))
+            if registro:
+                saida, uso = registro.chamar(args.backend, modelo, sistema, prompt, c["id"],
+                                             lambda: chamar(prompt))
             else:
-                saida, uso = chamar_litellm(prompt, modelo)
+                saida, uso = chamar(prompt)
         except Exception as erro:  # uma falha não deve perder a execução inteira
             saida = f"ERRO: {erro}"
         return {"id": c["id"], "prompt": Path(args.prompt).name, "modelo": modelo, "saida": saida, **uso}
